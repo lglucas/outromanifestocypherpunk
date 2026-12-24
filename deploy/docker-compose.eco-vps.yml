@@ -63,6 +63,24 @@ services:
       timeout: 5s
       retries: 10
     mem_limit: 256m
+
+  # Correio de saida, so do livro. Assina com DKIM (seletor `livro`) e so aceita
+  # remetente do dominio. Nenhuma porta publicada: so o listmonk alcanca.
+  livro-correio:
+    image: boky/postfix@sha256:aafc772384232497bed875e1eb66b4d3e54ba1ebc86e2e185a6dc1dbc48182ef
+    container_name: livro-correio
+    restart: always
+    environment:
+      TZ: America/Sao_Paulo
+      HOSTNAME: ${CORREIO_HOSTNAME}
+      ALLOWED_SENDER_DOMAINS: outromanifesto.space
+      DKIM_AUTOGENERATE: "1"
+      DKIM_SELECTOR: livro
+      POSTFIX_inet_protocols: ipv4
+    volumes: ["livro-correio-dkim:/etc/opendkim/keys"]
+    mem_limit: 128m
 volumes:
+  livro-correio-dkim:
+    name: livro-correio-dkim
   livro-listmonk-dados:
     name: livro-listmonk-dados
