@@ -1,3 +1,4 @@
+# DESATIVADO em 2026-12-24: o site roda com docker-compose.eco-vps.yml. Nao subir este.
 # Site do livro (outromanifesto.space) no VPS do nextpro — isolado em /opt/livro.
 # Migrado do VPS boringco em 2026-11-11. Rede infra-internal só para falar com o Listmonk (alias "listmonk").
 name: livro

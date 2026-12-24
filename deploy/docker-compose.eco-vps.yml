@@ -1,0 +1,86 @@
+# Site do livro (outromanifesto.space). Veio do VPS do nextpro em 2026-12-24.
+# Isolado: rede propria, entrada so pelo tunel `livro`.
+# No servidor: /opt/livro/compose.yml
+name: livro
+services:
+  livro-web:
+    image: ghcr.io/lglucas/outromanifestocypherpunk:${LIVRO_TAG:-0.4.2}
+    container_name: livro-web
+    restart: always
+    env_file: .env
+    environment:
+      TZ: America/Sao_Paulo
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch(\"http://localhost:3000/\").then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 2s
+  livro-cloudflared:
+    image: cloudflare/cloudflared:2026.6.1
+    container_name: livro-cloudflared
+    restart: always
+    command: tunnel --no-autoupdate run
+    env_file: tunnel.env
+    mem_limit: 128m
+    depends_on: [livro-web]
+
+  # Listmonk so do livro: guarda nome, e-mail e idioma de quem passa pelo terminal.
+  # Painel so por tunel SSH: ssh -L 9009:127.0.0.1:9009 livro-vps
+  livro-listmonk:
+    image: listmonk/listmonk:v6.1.0
+    container_name: livro-listmonk
+    restart: always
+    depends_on:
+      livro-listmonk-db:
+        condition: service_healthy
+    env_file: listmonk.env
+    environment:
+      TZ: America/Sao_Paulo
+      LISTMONK_app__address: 0.0.0.0:9000
+      LISTMONK_db__host: livro-listmonk-db
+      LISTMONK_db__port: "5432"
+      LISTMONK_db__user: listmonk
+      LISTMONK_db__database: listmonk
+      LISTMONK_db__ssl_mode: disable
+    command: ["sh", "-c", "./listmonk --install --idempotent --yes --config '' && ./listmonk --upgrade --yes --config '' && ./listmonk --config ''"]
+    ports: ["127.0.0.1:9009:9000"]
+    mem_limit: 256m
+  livro-listmonk-db:
+    image: postgres:16-alpine
+    container_name: livro-listmonk-db
+    restart: always
+    env_file: listmonk-db.env
+    environment:
+      POSTGRES_USER: listmonk
+      POSTGRES_DB: listmonk
+    volumes: ["livro-listmonk-dados:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U listmonk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    mem_limit: 256m
+
+  # Correio de saida, so do livro. Assina com DKIM (seletor `livro`) e so aceita
+  # remetente do dominio. Nenhuma porta publicada: so o listmonk alcanca.
+  livro-correio:
+    image: boky/postfix@sha256:aafc772384232497bed875e1eb66b4d3e54ba1ebc86e2e185a6dc1dbc48182ef
+    container_name: livro-correio
+    restart: always
+    environment:
+      TZ: America/Sao_Paulo
+      HOSTNAME: ${CORREIO_HOSTNAME}
+      ALLOWED_SENDER_DOMAINS: outromanifesto.space
+      DKIM_AUTOGENERATE: "1"
+      DKIM_SELECTOR: livro
+      POSTFIX_inet_protocols: ipv4
+    volumes: ["livro-correio-dkim:/etc/opendkim/keys"]
+    mem_limit: 128m
+volumes:
+  livro-correio-dkim:
+    name: livro-correio-dkim
+  livro-listmonk-dados:
+    name: livro-listmonk-dados
