@@ -1,0 +1,28 @@
+# Site do livro (outromanifesto.space). Veio do VPS do nextpro em 2026-12-24.
+# Isolado: rede propria, nenhuma porta publicada, entrada so pelo tunel `livro`.
+# O formulario nao grava e-mail: LISTMONK_* esta vazio no .env, como ja estava no nextpro.
+name: livro
+services:
+  livro-web:
+    image: ghcr.io/lglucas/outromanifestocypherpunk:${LIVRO_TAG:-0.4.2}
+    container_name: livro-web
+    restart: always
+    env_file: .env
+    environment:
+      TZ: America/Sao_Paulo
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch(\"http://localhost:3000/\").then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 2s
+  livro-cloudflared:
+    image: cloudflare/cloudflared:2026.6.1
+    container_name: livro-cloudflared
+    restart: always
+    command: tunnel --no-autoupdate run
+    env_file: tunnel.env
+    mem_limit: 128m
+    depends_on: [livro-web]
