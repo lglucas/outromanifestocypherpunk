@@ -1,6 +1,6 @@
 # Site do livro (outromanifesto.space). Veio do VPS do nextpro em 2026-12-24.
-# Isolado: rede propria, nenhuma porta publicada, entrada so pelo tunel `livro`.
-# O formulario nao grava e-mail: LISTMONK_* esta vazio no .env, como ja estava no nextpro.
+# Isolado: rede propria, entrada so pelo tunel `livro`.
+# No servidor: /opt/livro/compose.yml
 name: livro
 services:
   livro-web:
@@ -26,3 +26,43 @@ services:
     env_file: tunnel.env
     mem_limit: 128m
     depends_on: [livro-web]
+
+  # Listmonk so do livro: guarda nome, e-mail e idioma de quem passa pelo terminal.
+  # Painel so por tunel SSH: ssh -L 9009:127.0.0.1:9009 livro-vps
+  livro-listmonk:
+    image: listmonk/listmonk:v6.1.0
+    container_name: livro-listmonk
+    restart: always
+    depends_on:
+      livro-listmonk-db:
+        condition: service_healthy
+    env_file: listmonk.env
+    environment:
+      TZ: America/Sao_Paulo
+      LISTMONK_app__address: 0.0.0.0:9000
+      LISTMONK_db__host: livro-listmonk-db
+      LISTMONK_db__port: "5432"
+      LISTMONK_db__user: listmonk
+      LISTMONK_db__database: listmonk
+      LISTMONK_db__ssl_mode: disable
+    command: ["sh", "-c", "./listmonk --install --idempotent --yes --config '' && ./listmonk --upgrade --yes --config '' && ./listmonk --config ''"]
+    ports: ["127.0.0.1:9009:9000"]
+    mem_limit: 256m
+  livro-listmonk-db:
+    image: postgres:16-alpine
+    container_name: livro-listmonk-db
+    restart: always
+    env_file: listmonk-db.env
+    environment:
+      POSTGRES_USER: listmonk
+      POSTGRES_DB: listmonk
+    volumes: ["livro-listmonk-dados:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U listmonk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    mem_limit: 256m
+volumes:
+  livro-listmonk-dados:
+    name: livro-listmonk-dados
