@@ -11,11 +11,11 @@ export const book = {
   meta: '≈ 170 páginas · ~37 mil palavras · 7 capítulos + conclusão + manifesto · © todos os direitos reservados · CC BY-SA 4.0 em 22/05/2028',
   indexTag: 'Índice de provas',
   chapters: [
-    ['CAP 01', 'A vigilância que ganhamos'],
+    ['CAP 01', 'A internet que nunca mais foi nossa'],
     ['CAP 02', 'Privacidade: a coisa que tentaram codificar como direito'],
-    ['CAP 03', 'Bitcoin: a primeira tentativa séria'],
-    ['CAP 04', 'A explosão e a ressaca'],
-    ['CAP 05', 'Quando o Estado entra: regular tarde, parcial, blindando a si'],
+    ['CAP 03', 'Bitcoin: a primeira tentativa séria de devolver'],
+    ['CAP 04', 'A explosão e a ressaca: cripto entre 2020 e 2024'],
+    ['CAP 05', 'GDPR, LGPD e a tensão da imutabilidade'],
     ['CAP 06', 'A IA muda tudo (de novo)'],
     ['CAP 07', 'x402 e a economia dos agentes'],
     ['FECHO', 'Conclusão · voltando ao início'],
@@ -25,11 +25,11 @@ export const book = {
   excerpts: [
     {
       tilt: 1, freq: '1.404 MHz', cap: 'CAPÍTULO 1',
-      text: 'A vigilância antes era farda, fichário, escuta autorizada. Quem faz o trabalho sujo agora tem interface bonita, microcopy gentil, e pede permissão antes de vasculhar. Você não liga, porque você não pensa que isso é com você. Mas é.',
+      text: 'A vigilância antes era farda, fichário, escuta autorizada. Continua sendo do Estado — só que o Estado terceirizou. Quem faz o trabalho sujo agora tem interface bonita, microcopy gentil, e pede permissão antes de vasculhar. Mesmo trabalho, terceirizado e desinfetado.',
     },
     {
       tilt: 2, freq: '0.953 MHz', cap: 'CAPÍTULO 6',
-      text: 'A IA não rompe nada disso. Ela acelera. Não vê apenas o que você fez — infere o que você é. É o seu telefone sabendo o que você é antes de você saber.',
+      text: 'A inteligência artificial não inventou a vigilância. Herdou. […] O que muda é o tipo de leitura. Até agora, a máquina registrava o que você fazia. A partir daqui, ela deduz o que você é.',
     },
     {
       tilt: 3, freq: '2.110 MHz', cap: 'CAPÍTULO 2',
@@ -37,28 +37,25 @@ export const book = {
     },
   ] as { tilt: 1 | 2 | 3; freq: string; cap: string; text: string }[],
   sampleTag: 'Amostra apreendida',
-  /** primeira letra da Página I (capitular); o resto do parágrafo segue em folds[0].paras[0] */
-  dropcap: 'H',
   folds: [
     {
-      title: 'Página I · Abertura', seal: 'SELO ROMPIDO',
+      title: 'Página I · Capítulo 1', seal: 'SELO ROMPIDO',
       paras: [
-        'ouve um tempo em que a promessa era simples: a criptografia devolveria ao indivíduo o que o Estado e a corporação haviam tomado. O código seria a arma do fraco. A privacidade, um padrão — não um pedido.',
-        'Este livro é sobre o que aconteceu com essa promessa. Sobre o dia em que a ferramenta de libertação aprendeu a sorrir antes de revistar você.',
+        'Esse é o ponto onde este livro começa. Não em uma conspiração estatal. Não em uma falha de software. Não em um vilão isolado. No fato banal de que a maior multa de privacidade da história mudou exatamente nada — porque o problema nunca esteve em uma empresa. Estava, e segue, em uma arquitetura. Vamos chamá-la pelos nomes que ela usa.',
       ],
     },
     {
-      title: 'Página II · O virar', seal: 'LACRADO',
+      title: 'Página II · A comodidade', seal: 'LACRADO',
       paras: [
-        'A conveniência foi o cavalo de Troia. Cada permissão concedida sem leitura, cada "aceitar todos", cada interface gentil — tijolos de uma prisão que pede desculpas antes de fechar a porta.',
-        '[ trecho seguinte disponível na edição completa ]',
+        'Toda onda da internet entrou pela mesma porta, e a justificativa é sempre boa: defesa nacional no início, acesso à informação depois, conexão entre pessoas depois, conveniência de tudo agora.',
+        'Cada onda também repetiu o mesmo padrão econômico: promete uma coisa e cobra outra. E o que cobra é sempre a mesma — atenção, perfil, preferência, padrão de comportamento. Em uma palavra, dado pessoal. Em outra, mais correta, privacidade.',
       ],
     },
     {
-      title: 'Página III · A recusa', seal: 'CLASSIFICADO',
+      title: 'Página III · Do manifesto', seal: 'CLASSIFICADO',
       paras: [
-        'Recusar é possível. Não como nostalgia, mas como engenharia: criptografia, soberania de chaves, o direito de existir sem ser inferido. O outro manifesto começa aqui.',
-        '[ continua... ]',
+        'Este é um manifesto cansado.',
+        'Eu queria ter fôlego para gritar. Tenho só as palavras, e a teimosia de ainda escrevê-las. Não escrevo de pé, com o punho erguido. Escrevo sentado, de dentro da armadilha, pequeno diante da máquina que já foi montada em volta de mim antes de eu chegar. Não há de onde apontar o dedo. Não sobrou lado de fora.',
       ],
     },
   ],

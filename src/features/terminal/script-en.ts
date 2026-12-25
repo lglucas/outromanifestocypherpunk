@@ -19,6 +19,7 @@ export const SCRIPT_EN: TerminalScript = {
     '> "consent", they call it. a little box you tick without reading.',
     '> this is more honest: your email for the dossier. same trade you make',
     '> a thousand times a day. difference is, I’m telling you.',
+    '> don’t want to? type "no". I’ll let you in.',
   ],
   battery: {
     charging: 'BATTERY ......... plugged in. tethered, just like your data.',
@@ -58,7 +59,21 @@ export const SCRIPT_EN: TerminalScript = {
   ],
   handoff: ['> good. don’t say I didn’t warn you.'],
   denied: ['> too late. you’re already in. your data is already mine.'],
-  prompts: { name: '_ >', email: '_ >', answer: '_ >' },
+  noEmail: [
+    '> no channel, then. smart.',
+    '> come in anyway. what I wanted to know, I already know.',
+  ],
+  signupFail: [
+    '> the channel failed. your email was NOT saved.',
+    '> machines fail too. they just don’t usually confess.',
+    '> try again?   [ Y / N ]',
+  ],
+  chrome: {
+    title: 'Entry terminal',
+    hint: 'tap or press a key to speed up',
+    exit: 'enter unidentified ›',
+  },
+  prompts: { name: 'your name', email: 'your email', answer: 'Y or N', send: 'send' },
   reveal: {
     noted: (name: string) => `> ${name}. noted.`,
     intro: '> let me show you what you handed me without noticing, just by being here:',

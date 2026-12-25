@@ -18,6 +18,11 @@ describe('shouldShowTerminal', () => {
     expect(shouldShowTerminal({ path: '/en/book', hasPassed: false, isCrawler: false })).toBe(false);
     expect(shouldShowTerminal({ path: '/livro', hasPassed: false, isCrawler: false })).toBe(false);
   });
+  it('?terminal=1 reabre para quem já passou, só na home e só para humanos', () => {
+    expect(shouldShowTerminal({ path: '/', hasPassed: true, isCrawler: false, reopen: true })).toBe(true);
+    expect(shouldShowTerminal({ path: '/livro', hasPassed: true, isCrawler: false, reopen: true })).toBe(false);
+    expect(shouldShowTerminal({ path: '/', hasPassed: true, isCrawler: true, reopen: true })).toBe(false);
+  });
   it('expõe o nome do cookie', () => {
     expect(GATE_COOKIE).toBe('livro_entered');
   });

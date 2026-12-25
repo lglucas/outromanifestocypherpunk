@@ -17,6 +17,7 @@ const pt = {
   ghost: 'não há para onde correr',
   informant: 'o informante',
   privacy: 'privacidade',
+  privacyPolicy: 'Política de privacidade',
   tabsAria: 'Anexos do dossiê',
   tabs: {
     home: ['ANEXO —', 'SUJEITO'],
@@ -52,6 +53,7 @@ const en: UiDict = {
   ghost: 'there is nowhere to run',
   informant: 'the informant',
   privacy: 'privacy',
+  privacyPolicy: 'Privacy policy',
   tabsAria: 'Dossier annexes',
   tabs: {
     home: ['ANNEX —', 'SUBJECT'],

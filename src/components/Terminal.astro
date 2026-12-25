@@ -1,25 +1,77 @@
 ---
-// Casca visual do terminal. Estética CRT herdada de prototype-lab-v2/01-terminal.html. D3: idioma via prop.
+// Casca visual do terminal (estética CRT de prototype-lab-v2/01-terminal.html). D3: idioma via prop. Onda 1: saída.
+// Nasce `hidden`: sem JavaScript o visitante vê o dossiê, não uma tela preta.
 import type { Lang } from '../i18n/routes';
+import { getScript } from '../features/terminal/script';
+import { GATE_COOKIE } from '../features/terminal/gate';
 interface Props { lang?: Lang }
 const { lang = 'pt' } = Astro.props;
+const { exit, hint, title } = getScript(lang).chrome;
 ---
-<div class="term-root" data-term-root data-lang={lang}>
-  <div class="term-screen">
-    <pre class="term-out" data-term-out></pre>
+<div class="term-root" data-term-root data-lang={lang} role="dialog" aria-label={title} hidden>
+  <div class="term-bar">
+    <span class="term-hint">{hint}</span>
+    <button type="button" class="term-exit" data-term-exit>{exit}</button>
+  </div>
+  <div class="term-scroll" data-term-scroll>
+    <div class="term-out" data-term-out></div>
   </div>
 </div>
 
-<style>
-  .term-root { position: fixed; inset: 0; z-index: 9999; background: #0A0B0D; color: #D9D2C5;
-    font-family: 'IBM Plex Mono', monospace; padding: 6vh 6vw; overflow-y: auto; }
-  .term-out { white-space: pre-wrap; line-height: 1.6; font-size: clamp(13px, 1.6vw, 16px); margin: 0; }
-  .term-input { background: transparent; border: none; color: #E0731F; font: inherit; outline: none; width: 60%; }
-  .term-input-row { color: #E0731F; }
+<script is:inline define:vars={{ cookie: GATE_COOKIE }}>
+  // Inline de propósito: a saída funciona mesmo se o script principal não carregar.
+  (() => {
+    const root = document.querySelector('[data-term-root]');
+    if (!root) return;
+    const close = () => root.dispatchEvent(new CustomEvent('term:close'));
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    root.addEventListener('term:close', () => {
+      document.cookie = `${cookie}=1; path=/; max-age=31536000; samesite=lax`;
+      document.removeEventListener('keydown', onKey);
+      document.documentElement.classList.remove('term-open');
+      root.remove();
+      const url = new URL(location.href);
+      url.searchParams.delete('terminal');
+      history.replaceState(null, '', url);
+    }, { once: true });
+    root.querySelector('[data-term-exit]').addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.documentElement.classList.add('term-open');
+    root.hidden = false;
+  })();
+</script>
+
+<!-- is:global porque o campo e as falas são criados por script. -->
+<style is:global>
+  html.term-open, html.term-open body { overflow: hidden; }
+  .term-root { position: fixed; inset: 0; height: 100dvh; z-index: 9999; background: #0A0B0D; color: #D9D2C5;
+    font-family: 'IBM Plex Mono', monospace; display: flex; flex-direction: column; }
+  .term-root[hidden] { display: none; }
+  .term-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 6vw; border-bottom: 1px solid #1c2025; font-size: 12px; }
+  .term-hint { color: #9AA1A9; }
+  .term-exit { flex: none; min-height: 44px; padding: 0 14px; background: transparent; color: #D9D2C5; border: 1px solid #5B7C92;
+    border-radius: 4px; font: inherit; cursor: pointer; }
+  .term-exit:hover { border-color: #E0731F; color: #E0731F; }
+  .term-root :focus-visible { outline: 2px solid #E0731F; outline-offset: 2px; }
+  .term-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 4vh 6vw 6vh; }
+  .term-out { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; font-size: clamp(14px, 1.6vw, 16px); }
+  .term-ask { margin: 14px 0; max-width: 620px; }
+  .term-note { margin: 0 0 12px; padding-left: 12px; border-left: 2px solid #5B7C92; font-size: 13px; white-space: normal; }
+  .term-note a { color: #E0731F; }
+  .term-label { display: block; margin-bottom: 6px; color: #E0731F; }
+  .term-row { display: flex; gap: 8px; }
+  .term-input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; background: #0f1114; border: 1px solid #E0731F;
+    border-radius: 4px; color: #E0731F; font: inherit; font-size: 16px; }
+  .term-input:disabled { border-color: transparent; background: transparent; padding-left: 0; opacity: 1; -webkit-text-fill-color: #E0731F; }
+  .term-send { min-height: 44px; padding: 0 16px; background: #E0731F; color: #0A0B0D; border: 0; border-radius: 4px;
+    font: inherit; font-weight: 600; cursor: pointer; }
   .term-root::after { content: ''; position: fixed; inset: 0; pointer-events: none;
     background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); }
-  .term-shutdown { animation: shutdown .9s forwards; }
-  @keyframes shutdown { to { filter: brightness(0); transform: scaleY(.002); } }
+  .term-shutdown { animation: term-shutdown .9s forwards; }
+  @keyframes term-shutdown { to { filter: brightness(0); transform: scaleY(.002); } }
+  @media (max-width: 480px) { .term-hint { font-size: 11px; line-height: 1.25; } }
+  @media (prefers-reduced-motion: reduce) { .term-shutdown { animation: none; } }
 </style>
 
 <script>

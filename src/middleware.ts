@@ -38,12 +38,17 @@ export const onRequest = defineMiddleware(async (context, next) => {
     path,
     hasPassed: context.cookies.get(GATE_COOKIE)?.value === '1',
     isCrawler,
+    reopen: context.url.searchParams.has('terminal'),
   });
 
   const res = await next();
   // Páginas do dossiê variam por idioma/cookie: avisa os caches.
   if (findRoute(path)) {
-    try { res.headers.set('Vary', VARY); } catch { /* headers imutáveis: ignora */ }
+    try {
+      res.headers.set('Vary', VARY);
+      // no-transform: o Cloudflare não injeta o beacon de medição, que a /privacidade não prevê.
+      res.headers.set('Cache-Control', 'private, no-cache, no-transform');
+    } catch { /* headers imutáveis: ignora */ }
   }
   return res;
 });

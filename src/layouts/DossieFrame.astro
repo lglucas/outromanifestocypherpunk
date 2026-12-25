@@ -1,5 +1,13 @@
 ---
 // Moldura do dossiê (classbar + agência + abas + rodapé). D3: idioma por prop `lang` + seletor PT/EN.
+// Fontes no próprio site: o Google Fonts mandaria o IP do leitor a terceiros.
+import '@fontsource/special-elite/latin-400.css';
+import '@fontsource/saira-stencil-one/latin-400.css';
+import '@fontsource/oswald/latin-400.css';
+import '@fontsource/oswald/latin-600.css';
+import '@fontsource/oswald/latin-700.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
 import '../styles/global.css';
 import Atmosphere from '../components/dossie/Atmosphere.astro';
 import FolderTabs from '../components/dossie/FolderTabs.astro';
@@ -33,6 +41,7 @@ const d = t(lang);
     {UMAMI_WEBSITE_ID && <script defer is:inline src={UMAMI_SRC} data-website-id={UMAMI_WEBSITE_ID} data-do-not-track="true"></script>}
   </head>
   <body class="dossie-body paper-grain">
+    <slot name="overlay" />
     <Atmosphere />
     <Crosshair class="motif m-cross" />
     <AnarchistA class="motif m-anar" />
@@ -71,10 +80,9 @@ const d = t(lang);
           <a href={pathFor('privacy', lang)}>{d.privacy}</a> ·
           <a href="https://outromanifesto.space">outromanifesto.space</a>
         </div>
+        <ReopenTerminal />
       </footer>
     </div>
-
-    <ReopenTerminal />
 
     <script>
       const clock = document.querySelector('[data-clock]');

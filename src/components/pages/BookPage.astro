@@ -34,7 +34,7 @@ const c = lang === 'en' ? en : pt;
     {c.folds.map((f, i) => (
       <Foldable title={f.title} seal={f.seal}>
         {f.paras.map((p, j) => (
-          <p>{i === 0 && j === 0 && <span class="dropcap">{c.dropcap}</span>}{p}</p>
+          <p>{i === 0 && j === 0 ? <><span class="dropcap">{p[0]}</span>{p.slice(1)}</> : p}</p>
         ))}
       </Foldable>
     ))}

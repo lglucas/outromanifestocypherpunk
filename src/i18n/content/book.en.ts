@@ -28,11 +28,11 @@ export const book: BookContent = {
   excerpts: [
     {
       tilt: 1, freq: '1.404 MHz', cap: 'CHAPTER 1',
-      text: 'Surveillance used to be uniforms, file cabinets, authorized wiretaps. Whoever does the dirty work now has a pretty interface, gentle microcopy, and asks permission before rummaging through your life. You don’t care, because you don’t think this has anything to do with you. But it does.',
+      text: 'Surveillance used to be uniforms, file cabinets, authorized wiretaps. It still belongs to the state — except the state outsourced it. Whoever does the dirty work now has a pretty interface, gentle microcopy, and asks permission before rummaging through your life. Same job, outsourced and sanitized.',
     },
     {
       tilt: 2, freq: '0.953 MHz', cap: 'CHAPTER 6',
-      text: 'Artificial intelligence doesn’t break any of this. It accelerates it. It doesn’t just see what you did. It infers what you are. It’s your phone, right now, knowing what you are before you do.',
+      text: 'Artificial intelligence didn’t invent surveillance. It inherited it. […] What changes is the kind of reading. Until now, the machine recorded what you did. From here on, it deduces what you are.',
     },
     {
       tilt: 3, freq: '2.110 MHz', cap: 'CHAPTER 2',
@@ -40,27 +40,25 @@ export const book: BookContent = {
     },
   ],
   sampleTag: 'Seized sample',
-  dropcap: 'T',
   folds: [
     {
-      title: 'Page I · Opening', seal: 'SEAL BROKEN',
+      title: 'Page I · Chapter 1', seal: 'SEAL BROKEN',
       paras: [
-        'here was a time when the promise was simple: cryptography would give back to the individual what the State and the corporation had taken. Code would be the weapon of the weak. Privacy, a default — not a favor you ask for.',
-        'This book is about what happened to that promise. About the day the tool of liberation learned to smile before it frisked you.',
+        'This is where this book begins. Not with a state conspiracy. Not with a software bug. Not with a lone villain. With the banal fact that the largest privacy fine in history changed exactly nothing — because the problem was never one company. It was, and still is, an architecture. Let’s call it by the names it uses.',
       ],
     },
     {
-      title: 'Page II · The turn', seal: 'SEALED',
+      title: 'Page II · Convenience', seal: 'SEALED',
       paras: [
-        'Convenience was the Trojan horse. Every permission granted unread, every "accept all", every gentle interface — bricks in a prison that apologizes before it locks the door.',
-        '[ next excerpt available in the full edition ]',
+        'Every wave of the internet came in through the same door, and the justification is always a good one: national defense at the start, access to information next, connecting people after that, the convenience of everything now.',
+        'Each wave also repeated the same economic pattern: it promises one thing and charges for another. And what it charges is always the same — attention, profile, preference, behavioral pattern. In a word, personal data. In another, more accurate word, privacy.',
       ],
     },
     {
-      title: 'Page III · The refusal', seal: 'CLASSIFIED',
+      title: 'Page III · From the manifesto', seal: 'CLASSIFIED',
       paras: [
-        'Refusing is possible. Not as nostalgia, but as engineering: cryptography, sovereignty over your own keys, the right to exist without being inferred. The other manifesto starts here.',
-        '[ to be continued... ]',
+        'This is a tired manifesto.',
+        'I wish I had the breath to scream. All I have is the words, and the stubbornness to still write them. I don’t write standing up, fist in the air. I write sitting down, from inside the trap, small before the machine that was built around me before I ever got here. There is nowhere to point the finger from. There is no outside left.',
       ],
     },
   ],

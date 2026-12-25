@@ -1,10 +1,11 @@
-// Frase de consentimento exibida no Ato 2 (mantida em sincronia com o roteiro do terminal).
+// Frase de consentimento: a MESMA string é exibida no terminal e em /download e gravada no Listmonk.
+// Não reescreva numa tela só: mude aqui.
 // D3: por idioma + finalidade alinhada à licença (aviso de lançamento e liberação em 22/05/2028).
 import type { Lang } from '../../i18n/routes';
 
 export const CONSENT_STATEMENTS: Record<Lang, string> = {
-  pt: 'Ao logar, aceito receber por e-mail o aviso de lançamento do livro e da liberação gratuita (PDF/EPUB) em 22/05/2028. Troca declarada: e-mail pelo dossiê.',
-  en: 'By logging in, I agree to receive emails about the book launch and its free release (PDF/EPUB) on 22 May 2028. Declared trade: email for the dossier.',
+  pt: 'Ao enviar meu e-mail, aceito receber por e-mail o aviso de lançamento do livro e da liberação gratuita (PDF/EPUB) em 22/05/2028. Troca declarada: e-mail pelo dossiê.',
+  en: 'By sending my email, I agree to receive emails about the book launch and its free release (PDF/EPUB) on 22 May 2028. Declared trade: email for the dossier.',
 };
 
 /** Mantido por compatibilidade (PT). */

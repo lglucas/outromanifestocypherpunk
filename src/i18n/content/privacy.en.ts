@@ -14,7 +14,7 @@ export const privacy: PrivacyContent = {
     {
       h: 'What we collect',
       items: [
-        '<strong>Your email and name</strong>, if you give them in the terminal or the notification form. Stored in our <strong>Listmonk</strong> (our own server), with your explicit consent and the language you signed up in (pt/en).',
+        '<strong>Your email and name</strong>, if you give them in the terminal or the notification form. Stored in our <strong>Listmonk</strong> (our own server), with your explicit consent, its date and the language you signed up in (pt/en). In the terminal, you can get in without giving anything.',
         '<strong>Anonymous traffic stats</strong>, via <strong>self-hosted Umami</strong> (on our server) — no cookies, nothing that identifies you, no raw IP or User-Agent kept. Aggregate numbers only (page views, country, referrer).',
         '<strong>What the "hacker" shows you in the terminal</strong> (IP, device, etc.) <strong>is not stored on the server</strong> — it lives only in your browser session and disappears when you close the tab. The demonstration is the point; the collection isn’t.',
         '<strong>Two functional cookies</strong>, no tracking: <code>livro_entered</code> (remembers you already went through the terminal) and <code>lang</code> (remembers the language you picked in the switcher). Your browser’s language is read only to choose the PT or EN version of the page — it isn’t stored.',
@@ -39,7 +39,7 @@ export const privacy: PrivacyContent = {
   dntH: '"Do Not Track"',
   dntHtml:
     'If your browser sends the <em>Do Not Track</em> signal, our analytics <strong>honors it</strong> and doesn’t count you. Here, it works. The book is about why that little checkbox almost never protects you anywhere else on the internet.',
-  foot: 'Book license: © all rights reserved; CC BY-SA 4.0 from 22 May 2028. Last updated: November 2026.',
+  foot: 'Book license: © all rights reserved; CC BY-SA 4.0 from 22 May 2028. Last updated: December 2026.',
   hintA: "don't trust, ",
   hintB: 'verify',
 };
