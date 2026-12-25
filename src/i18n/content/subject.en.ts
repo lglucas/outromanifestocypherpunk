@@ -13,6 +13,14 @@ export const subject: SubjectContent = {
   predictionValue: 'WILL ACCEPT THE TERMS WITHOUT READING',
   source: 'Your browser and your connection gave this away on their own. We do not store it.',
   mugCap: 'automatic capture · no consent',
+  capture: {
+    matching: 'MATCHING FACES',
+    none: 'NO MATCH FOUND',
+    noneNote: 'these faces do not exist',
+    searching: 'SEARCHING THE STREETS',
+    local: 'local time',
+  },
+  captureNote: 'Faces made by AI. The streets are real, recorded minutes ago. The markers follow movement and identify no one. Your camera was not turned on.',
   scores: [
     { lbl: 'Behavior index', val: '7/10', bars: '████████░░', note: 'trend: early refusal', danger: false },
     { lbl: 'Risk level', val: 'ESCALATING', bars: '▲ ▲ ▲', note: 'reading in progress', danger: true },

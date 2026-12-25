@@ -11,6 +11,14 @@ export const subject = {
   predictionValue: 'CUMPRIRÁ OS TERMOS SEM LER',
   source: 'Isto veio sozinho do seu navegador e da sua conexão. Não fica gravado aqui.',
   mugCap: 'captura automática · sem consentimento',
+  capture: {
+    matching: 'COMPARANDO ROSTOS',
+    none: 'NENHUMA CORRESPONDÊNCIA',
+    noneNote: 'estes rostos não existem',
+    searching: 'PROCURANDO NAS RUAS',
+    local: 'hora local',
+  },
+  captureNote: 'Rostos criados por IA. As ruas são reais, gravadas há minutos. A marcação segue movimento e não identifica ninguém. Sua câmera não foi ligada.',
   scores: [
     { lbl: 'Índice de comportamento', val: '7/10', bars: '████████░░', note: 'tendência: recusa precoce', danger: false },
     { lbl: 'Nível de risco', val: 'ESCALANDO', bars: '▲ ▲ ▲', note: 'leitura em progresso', danger: true },
