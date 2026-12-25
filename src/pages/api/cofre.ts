@@ -1,10 +1,10 @@
 // Cofre. POST confere a senha e devolve bilhetes de 10 minutos; GET entrega o arquivo de um bilhete válido.
-// Senha em COFRE_SENHA e arquivos em COFRE_DIR, só no servidor: nada disso entra no repositório nem na imagem.
+// Senhas em COFRE_SENHA (português) e COFRE_SENHA_EN (inglês), arquivos em COFRE_DIR, só no servidor: nada disso entra no repositório nem na imagem.
 import { randomBytes } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { APIRoute } from 'astro';
-import { VAULT_FILES, codeMatches, createLimiter, makeTicket, readTicket, type VaultFile } from '../../features/vault/vault';
+import { VAULT_FILES, createLimiter, makeTicket, openedBy, readTicket, type VaultFile } from '../../features/vault/vault';
 
 export const prerender = false;
 const KEY = randomBytes(32);
@@ -19,10 +19,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const from = locals.visitor?.ip ?? 'local';
   if (limiter.blocked(from)) return json({ error: 'wait' }, 429);
   const body = (await request.json().catch(() => null)) as { code?: unknown } | null;
-  if (!codeMatches(body?.code, process.env.COFRE_SENHA)) { limiter.miss(from); return json({ error: 'code' }, 401); }
+  const first = openedBy(body?.code, { pt: process.env.COFRE_SENHA, en: process.env.COFRE_SENHA_EN });
+  if (!first) { limiter.miss(from); return json({ error: 'code' }, 401); }
   limiter.clear(from);
   const files = [];
-  for (const id of Object.keys(VAULT_FILES) as VaultFile[]) {
+  for (const id of (Object.keys(VAULT_FILES) as VaultFile[]).sort((a, b) => Number(b === first) - Number(a === first))) {
     const info = await stat(fileOf(id)).catch(() => null);
     if (info) files.push({ id, bytes: info.size, url: `/api/cofre?t=${makeTicket(id, Date.now() + TICKET_MS, KEY)}` });
   }

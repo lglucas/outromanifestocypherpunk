@@ -7,10 +7,10 @@ export const VAULT_FILES = {
 } as const;
 export type VaultFile = keyof typeof VAULT_FILES;
 
-/** Acento, maiúscula e separador não importam: a senha costuma ser ditada ou digitada no celular. */
+/** Acento, maiúscula, espaço e pontuação não importam: a senha costuma ser ditada ou digitada no celular. */
 export function normalizeCode(raw: unknown): string {
   if (typeof raw !== 'string' || raw.length > 200) return '';
-  return raw.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return raw.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 }
 
 const digest = (s: string) => createHash('sha256').update(s).digest();
@@ -18,6 +18,12 @@ const digest = (s: string) => createHash('sha256').update(s).digest();
 export function codeMatches(given: unknown, secret: string | undefined): boolean {
   const want = normalizeCode(secret ?? ''), got = normalizeCode(given);
   return timingSafeEqual(digest(got), digest(want)) && want.length >= 8;
+}
+
+/** Uma senha por idioma. Qualquer uma abre os dois livros; devolve o idioma dela, para o livro certo vir primeiro. */
+export function openedBy(given: unknown, secrets: Record<VaultFile, string | undefined>): VaultFile | null {
+  const pt = codeMatches(given, secrets.pt), en = codeMatches(given, secrets.en);
+  return pt ? 'pt' : en ? 'en' : null;
 }
 
 /** Erros por origem numa janela de tempo. Só memória; nada vai a disco. */
