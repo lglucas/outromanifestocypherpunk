@@ -3,6 +3,8 @@
 import DossieFrame from '../../layouts/DossieFrame.astro';
 import { AMAZON_URL } from '../../config/links';
 import { t } from '../../i18n/ui';
+import { pathFor } from '../../i18n/routes';
+import { CONSENT_STATEMENTS } from '../../features/lead-capture/consent';
 import { download as pt } from '../../i18n/content/download.pt';
 import { download as en } from '../../i18n/content/download.en';
 import type { Lang } from '../../i18n/routes';
@@ -22,6 +24,7 @@ const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg });
     <form class="capture" data-capture data-cfg={formCfg} novalidate>
       <input type="email" name="email" placeholder={c.placeholder} aria-label={c.emailAria} />
       <button class="btn-notify" type="submit">{c.button}</button>
+      <p class="consent">{CONSENT_STATEMENTS[lang]} <a href={pathFor('privacy', lang)}>{d.privacyPolicy}</a></p>
     </form>
     <div class="capture-ok" data-capture-msg role="status" aria-live="polite"></div>
 
@@ -35,7 +38,11 @@ const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg });
         <span class="cta-stamp cta-buy cta-disabled"><span class="ink"></span>{d.ctaAmazonSoon}</span>
       )}
     </div>
-    <style>.cta-disabled { cursor: default; opacity: .7; }</style>
+    <style>
+      .cta-disabled { cursor: default; opacity: .7; }
+      .consent { flex-basis: 100%; margin: 2px 0 0; font-size: 12px; line-height: 1.6; color: var(--osso); max-width: 560px; }
+      .consent a { color: var(--brasa2); }
+    </style>
   </div>
 
   <p class="hint">{c.hintA}<span>{c.hintB}</span></p>
@@ -54,7 +61,7 @@ const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg });
     const input = form.querySelector<HTMLInputElement>('input[name="email"]');
     const email = (input?.value ?? '').trim();
     if (!validateEmail(email).ok) {
-      msg.style.color = 'var(--alarme)';
+      msg.style.color = 'var(--alarme-texto)';
       msg.textContent = cfg.msg.invalid;
       return;
     }
@@ -66,9 +73,12 @@ const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg });
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: cfg.name, email, lang: cfg.lang }),
       });
-      msg.textContent = res.ok ? cfg.msg.ok : cfg.msg.fail;
-      if (res.ok && input) input.value = '';
+      const data = (await res.json()) as { registered?: boolean };
+      if (!res.ok || !data.registered) throw new Error('not registered');
+      msg.textContent = cfg.msg.ok;
+      if (input) input.value = '';
     } catch {
+      msg.style.color = 'var(--alarme-texto)';
       msg.textContent = cfg.msg.fail;
     }
   });

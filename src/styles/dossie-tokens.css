@@ -1,19 +1,18 @@
 /* dossie-tokens.css — paleta e fontes do dossiê (port de prototype-lab-v2/03-dossie.html) */
-@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Saira+Stencil+One&family=Oswald:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
-
 :root {
   --vazio: #0A0B0D;
   --aco: #3E5A6E;
-  --aco-claro: #5B7C92;
+  --aco-claro: #7FA0B6;
   --brasa: #C8521E;
   --brasa-claro: #E0731F;
   --alarme: #B5202A;
+  --alarme-texto: #EE5A62; /* o vermelho da marca não passa em contraste como texto */
   --osso: #D9D2C5;
-  --cinza-morto: #7A8088;
+  --cinza-morto: #9AA1A9;
   --paper: #15171a;
 
   /* aliases do protótipo 03-dossie.html (porte verbatim do CSS) */
-  --aco2: #5B7C92;
+  --aco2: #7FA0B6;
   --brasa2: #E0731F;
   --paper2: #1b1e22;
   --tarja: #050506;

@@ -12,7 +12,7 @@ export const privacy = {
     {
       h: 'O que coletamos',
       items: [
-        '<strong>Teu e-mail e nome</strong>, se você os der no terminal ou no formulário de aviso. Guardados no nosso <strong>Listmonk</strong> (servidor próprio), com o teu consentimento explícito e o idioma em que você se cadastrou (pt/en).',
+        '<strong>Teu e-mail e nome</strong>, se você os der no terminal ou no formulário de aviso. Guardados no nosso <strong>Listmonk</strong> (servidor próprio), com o teu consentimento explícito, a data dele e o idioma em que você se cadastrou (pt/en). No terminal, dá para entrar sem informar nada.',
         '<strong>Estatísticas de acesso anônimas</strong>, via <strong>Umami self-hosted</strong> (no nosso servidor) — sem cookies, sem te identificar, sem guardar teu IP nem teu User-Agent crus. Só números agregados (páginas vistas, país, referência).',
         '<strong>O que o "hacker" te mostra no terminal</strong> (IP, dispositivo, etc.) <strong>não é gravado no servidor</strong> — vive só na tua sessão de navegador e some quando você fecha a aba. A demonstração é o ponto; a coleta não.',
         '<strong>Dois cookies funcionais</strong>, sem rastreio: <code>livro_entered</code> (lembra que você já passou pelo terminal) e <code>lang</code> (lembra o idioma que você escolheu no seletor). O idioma do teu navegador é lido só para escolher a versão PT ou EN da página — não é guardado.',
@@ -37,7 +37,7 @@ export const privacy = {
   dntH: '"Não me rastreie"',
   dntHtml:
     'Se o teu navegador manda o sinal <em>Do Not Track</em>, o nosso analytics <strong>respeita</strong> e não te conta. Aqui ele funciona. O livro é justamente sobre por que essa caixinha quase nunca te protege em todo o resto da internet.',
-  foot: 'Licença do livro: © todos os direitos reservados; CC BY-SA 4.0 a partir de 22/05/2028. Última atualização: novembro/2026.',
+  foot: 'Licença do livro: © todos os direitos reservados; CC BY-SA 4.0 a partir de 22/05/2028. Última atualização: dezembro/2026.',
   hintA: "don't trust, ",
   hintB: 'verify',
 };

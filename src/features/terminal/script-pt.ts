@@ -18,6 +18,7 @@ export const SCRIPT_PT = {
     '> "consentimento", eles chamam. uma caixinha que você marca sem ler.',
     '> aqui é mais honesto: teu e-mail pelo dossiê. é a mesma troca que você',
     '> faz mil vezes por dia. a diferença é que eu te conto.',
+    '> não quer dar? escreve "não". eu deixo entrar.',
   ],
   battery: {
     charging: 'BATERIA ......... na tomada. preso, igualzinho teus dados.',
@@ -57,8 +58,23 @@ export const SCRIPT_PT = {
   ],
   handoff: ['> bom. não diz que eu não avisei.'],
   denied: ['> tarde demais. você já entrou. teus dados já são meus.'],
+  // Onda 1: recusa do e-mail e falha honesta no cadastro.
+  noEmail: [
+    '> sem canal, então. esperto.',
+    '> entra assim mesmo. o que eu queria saber, eu já sei.',
+  ],
+  signupFail: [
+    '> o canal falhou. teu e-mail NÃO foi guardado.',
+    '> a máquina também erra. só não costuma confessar.',
+    '> tentar de novo?   [ S / N ]',
+  ],
+  chrome: {
+    title: 'Terminal de entrada',
+    hint: 'toque ou tecle para acelerar',
+    exit: 'entrar sem me identificar ›',
+  },
   // D3: prompts e rótulos da revelação também vivem no roteiro (por idioma).
-  prompts: { name: '_ >', email: '_ >', answer: '_ >' },
+  prompts: { name: 'teu nome', email: 'teu e-mail', answer: 'S ou N', send: 'enviar' },
   reveal: {
     noted: (name: string) => `> ${name}. anotado.`,
     intro: '> deixa eu te mostrar o que você me deu sem perceber, só por estar aqui:',

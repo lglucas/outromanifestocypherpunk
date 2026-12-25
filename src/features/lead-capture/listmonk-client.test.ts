@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { subscribeLead } from './listmonk-client';
+import { subscribeLead, isRegistered } from './listmonk-client';
 
 const cfg = {
   apiUrl: 'http://listmonk:9000',
@@ -7,6 +7,17 @@ const cfg = {
   token: 'tok',
   listId: 3,
 };
+
+describe('isRegistered', () => {
+  it('sucesso e e-mail repetido contam como cadastrado', () => {
+    expect(isRegistered({ ok: true, status: 200 })).toBe(true);
+    expect(isRegistered({ ok: false, status: 409 })).toBe(true);
+  });
+  it('erro do servidor e rede caída não contam', () => {
+    expect(isRegistered({ ok: false, status: 500 })).toBe(false);
+    expect(isRegistered({ ok: false, status: 0 })).toBe(false);
+  });
+});
 
 describe('subscribeLead', () => {
   beforeEach(() => vi.restoreAllMocks());

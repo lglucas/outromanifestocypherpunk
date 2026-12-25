@@ -14,7 +14,7 @@ export const download = {
   emailAria: 'seu e-mail',
   button: 'Quero ser avisado',
   privacyLine:
-    'Guardamos só o teu e-mail, no nosso servidor. Não vendemos, não inferimos, não entregamos a ninguém. (Sim — a ironia não passou despercebida.)',
+    'Guardamos o teu e-mail, o idioma da página e a data do teu aceite, no nosso servidor. Não vendemos, não inferimos, não entregamos a ninguém. (Sim — a ironia não passou despercebida.)',
   freeStamp: 'Livre em 22/05/2028',
   hintA: '© todos os direitos reservados · CC BY-SA 4.0 em 22/05/2028 · ',
   hintB: "don't trust, verify",
@@ -23,7 +23,7 @@ export const download = {
     invalid: '✕ ENDEREÇO INVÁLIDO — TENTE NOVAMENTE.',
     processing: '► PROCESSANDO...',
     ok: '► CANAL REGISTRADO. VOCÊ SERÁ AVISADO. NENHUM DADO INFERIDO.',
-    fail: '✕ FALHA NO REGISTRO — TENTE DE NOVO.',
+    fail: '✕ FALHA NO REGISTRO. SEU E-MAIL NÃO FOI GUARDADO — TENTE DE NOVO.',
   },
 };
 

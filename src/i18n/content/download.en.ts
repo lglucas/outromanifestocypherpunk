@@ -15,7 +15,7 @@ export const download: DownloadContent = {
   emailAria: 'your email',
   button: 'Notify me',
   privacyLine:
-    'We keep only your email, on our own server. We don’t sell it, don’t infer from it, don’t hand it to anyone. (Yes — the irony has not escaped us.)',
+    'We keep your email, the page language and the date you agreed, on our own server. We don’t sell it, don’t infer from it, don’t hand it to anyone. (Yes — the irony has not escaped us.)',
   freeStamp: 'Free on 22 May 2028',
   hintA: '© all rights reserved · CC BY-SA 4.0 on 22 May 2028 · ',
   hintB: "don't trust, verify",
@@ -24,6 +24,6 @@ export const download: DownloadContent = {
     invalid: '✕ INVALID ADDRESS — TRY AGAIN.',
     processing: '► PROCESSING...',
     ok: '► CHANNEL REGISTERED. YOU WILL BE NOTIFIED. NO DATA INFERRED.',
-    fail: '✕ REGISTRATION FAILED — TRY AGAIN.',
+    fail: '✕ REGISTRATION FAILED. YOUR EMAIL WAS NOT SAVED — TRY AGAIN.',
   },
 };

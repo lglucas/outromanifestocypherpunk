@@ -14,8 +14,8 @@ const { lang } = Astro.props;
 const c = lang === 'en' ? en : pt;
 const { showTerminal } = Astro.locals;
 ---
-{showTerminal && <Terminal lang={lang} />}
 <DossieFrame lang={lang} routeKey="home" title={c.title} description={c.description} jsonLd={c.jsonLd}>
+  {showTerminal && <Terminal lang={lang} slot="overlay" />}
   <h1 class="arquivo-no">{c.h1}<span class="you" data-egg="nome">{c.you}</span></h1>
   <p class="docsub">{c.docsub}</p>
 

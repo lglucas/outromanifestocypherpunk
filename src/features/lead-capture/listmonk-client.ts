@@ -15,6 +15,14 @@ export interface SubscribeResult {
   status: number;
 }
 
+/** Listmonk fora do ar não pode prender o visitante na tela. */
+const TIMEOUT_MS = 6000;
+
+/** Está na lista? 409 = o e-mail já estava cadastrado, o que para o leitor é sucesso. */
+export function isRegistered(res: SubscribeResult): boolean {
+  return res.ok || res.status === 409;
+}
+
 export async function subscribeLead(
   lead: Lead,
   cfg: ListmonkConfig,
@@ -23,6 +31,7 @@ export async function subscribeLead(
   try {
     const res = await fetch(`${cfg.apiUrl}/api/subscribers`, {
       method: 'POST',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: {
         'Content-Type': 'application/json',
         Authorization: `token ${cfg.user}:${cfg.token}`,
