@@ -11,7 +11,8 @@ services:
     environment:
       TZ: America/Sao_Paulo
     # Arquivos do cofre (pt e en, em .pdf e .epub): so no servidor, so leitura.
-    volumes: ["./cofre:/app/cofre:ro"]
+    # contagem: downloads.json, so dia, arquivo e total.
+    volumes: ["./cofre:/app/cofre:ro", "./contagem:/app/contagem"]
     mem_limit: 512m
     healthcheck:
       test: ["CMD", "node", "-e", "fetch(\"http://localhost:3000/\").then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
