@@ -2,7 +2,7 @@
 export const book = {
   title: 'ANEXO A · O DOCUMENTO',
   description:
-    'O documento: 7 capítulos + conclusão + manifesto sobre como criptografia, blockchain e IA viraram vigilância. Leia os trechos interceptados. Em breve na Amazon; livre (CC BY-SA 4.0) em 22/05/2028.',
+    'O documento: 7 capítulos + conclusão + manifesto sobre como criptografia, blockchain e IA viraram vigilância. Leia os trechos interceptados. Na Amazon em 31/12/2026; livre (CC BY-SA 4.0) em 22/05/2028.',
   tag: 'Anexo A · evidência apreendida',
   h2a: 'O ',
   h2b: 'DOCUMENTO',

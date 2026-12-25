@@ -5,7 +5,7 @@ import type { BookContent } from './book.pt';
 export const book: BookContent = {
   title: 'ANNEX A · THE DOCUMENT',
   description:
-    'The document: 7 chapters + conclusion + manifesto on how cryptography, blockchain and AI turned into surveillance. Read the intercepted excerpts. Coming to Amazon; free (CC BY-SA 4.0) on 22 May 2028.',
+    'The document: 7 chapters + conclusion + manifesto on how cryptography, blockchain and AI turned into surveillance. Read the intercepted excerpts. On Amazon December 31, 2026; free (CC BY-SA 4.0) on 22 May 2028.',
   tag: 'Annex A · seized evidence',
   h2a: 'THE ',
   h2b: 'DOCUMENT',

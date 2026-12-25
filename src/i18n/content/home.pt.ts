@@ -1,10 +1,12 @@
 // Home (ARQUIVO Nº 0001) — PT. Sprint D3.
+import { LAUNCH_DATE } from '../../config/links';
+
 const SITE = 'https://outromanifesto.space';
 
 export const home = {
   title: 'ARQUIVO Nº 0001 — VOCÊ',
   description:
-    'Você deixou de ser cidadão. Virou usuário. O Outro Manifesto Cypherpunk — por que a tecnologia que prometia libertar virou o braço mais eficiente de controle. Em breve na Amazon; livre (CC BY-SA 4.0) em 22/05/2028.',
+    'Você deixou de ser cidadão. Virou usuário. O Outro Manifesto Cypherpunk — por que a tecnologia que prometia libertar virou o braço mais eficiente de controle. Na Amazon em 31/12/2026; livre (CC BY-SA 4.0) em 22/05/2028.',
   h1: 'ARQUIVO Nº 0001 — ',
   you: 'VOCÊ',
   byline: 'um livro de Lucas Lopes Galvão',
@@ -25,6 +27,7 @@ export const home = {
       author: { '@type': 'Person', name: 'Lucas Lopes Galvão' }, inLanguage: 'pt-BR',
       about: 'privacidade, vigilância, criptografia, blockchain, inteligência artificial',
       isAccessibleForFree: false,
+      datePublished: LAUNCH_DATE,
       image: `${SITE}/capa/capa-2027-pt-800.webp`,
       url: SITE,
     },
