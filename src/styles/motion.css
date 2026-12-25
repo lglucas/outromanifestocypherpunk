@@ -26,13 +26,15 @@ html.frozen .fx-flicker { display: none; }
 .redact-block.revealed .declass-cta { opacity: 0; pointer-events: none; }
 
 /* a capa abre para os lados sem criar rolagem lateral */
-.dossie-body { overflow-x: clip; }
+/* no html também: sem isso o navegador passa o corte do body para a janela, e o celular encolhe a página */
+html, .dossie-body { overflow-x: clip; }
 /* cabeçalho mais baixo: a primeira tela é do livro */
 header.dochead { padding: 20px 0 0; border-bottom: 0; }
 nav.tabs { margin-top: 16px; }
 
 /* celular: a moldura cede a tela ao livro */
 @media (max-width: 760px) {
+  .subject-grid { grid-template-columns: minmax(0, 1fr); }
   .classbar-in { flex-wrap: nowrap; gap: 9px; padding: 5px 14px; font-size: 10px; letter-spacing: .03em; }
   .classbar .cls { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .classbar .prot { display: none; }
