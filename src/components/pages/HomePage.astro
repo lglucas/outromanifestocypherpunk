@@ -10,12 +10,14 @@ import CtaStamps from '../dossie/CtaStamps.astro';
 import { home as pt } from '../../i18n/content/home.pt';
 import { home as en } from '../../i18n/content/home.en';
 import type { Lang } from '../../i18n/routes';
+import { jsonLd } from '../../config/structured-data';
+import { isLaunched } from '../../config/links';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = lang === 'en' ? en : pt;
 const { showTerminal } = Astro.locals;
 ---
-<DossieFrame lang={lang} routeKey="home" title={c.title} description={c.description} jsonLd={c.jsonLd}>
+<DossieFrame lang={lang} routeKey="home" title={c.title} description={c.description} jsonLd={jsonLd('home', lang, isLaunched())}>
   {showTerminal && <Terminal lang={lang} slot="overlay" />}
   <HomeHero lang={lang} />
 

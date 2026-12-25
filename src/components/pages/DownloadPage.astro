@@ -15,7 +15,7 @@ const c = lang === 'en' ? en : pt;
 const d = t(lang);
 const buy = AMAZON_URL[lang];
 const launched = isLaunched();
-const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg, meter: c.meter });
+const formCfg = JSON.stringify({ lang, name: c.leadName, msg: launched ? { ...c.msg, ok: c.okLaunched } : c.msg, meter: c.meter });
 const daysTo = (date: string) => Math.max(0, Math.ceil((Date.parse(date) - Date.now()) / 86_400_000));
 const launchIn = daysTo(LAUNCH_DATE);
 const lockNotes = { ...c.lock.notes, now: c.lock.notes.now.replace('{n}', daysTo('2028-05-22').toLocaleString(lang === 'en' ? 'en' : 'pt-BR')) };
@@ -32,7 +32,7 @@ const lockNotes = { ...c.lock.notes, now: c.lock.notes.now.replace('{n}', daysTo
       <span class="ano"><span>2</span><span>0</span><button type="button" data-digit data-size="5" aria-label={c.lock.digit[0]}>2</button><button type="button" data-digit data-size="10" aria-label={c.lock.digit[1]}>8</button></span>
       <span class="diz" data-lock-say role="status">{lockNotes.now}</span>
     </div>
-    <p class="intro" set:html={c.introHtml} />
+    <p class="intro" set:html={launched ? c.introLaunchedHtml : c.introHtml} />
     <form class="capture" data-capture data-cfg={formCfg} novalidate>
       <input type="email" name="email" autocomplete="email" placeholder={c.placeholder} aria-label={c.emailAria} />
       <button class="btn-notify" type="submit">{c.button}</button>

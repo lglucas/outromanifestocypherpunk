@@ -19,6 +19,7 @@ import ReopenTerminal from '../components/ReopenTerminal.astro';
 import Relics from '../components/dossie/Relics.astro';
 import Vault from '../components/dossie/Vault.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import LangNotice from '../components/LangNotice.astro';
 import Seo from '../components/Seo.astro';
 import { UMAMI_SRC, UMAMI_WEBSITE_ID } from '../config/analytics';
 import { pathFor, type Lang, type RouteKey } from '../i18n/routes';
@@ -66,6 +67,8 @@ const visitor = Astro.locals.isCrawler ? undefined : JSON.stringify(Astro.locals
         <span class="prot" data-clock>--:--:--</span>
       </div>
     </div>
+
+    {Astro.locals.suggestLang && <LangNotice lang={lang} routeKey={routeKey} />}
 
     <div class="wrap">
       <header class="dochead">

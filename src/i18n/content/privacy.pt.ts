@@ -1,8 +1,8 @@
 // Política de privacidade — PT. Sprint D3 (licença D-034/D-035 + cookie de idioma). Itens em HTML inline.
 export const privacy = {
-  title: 'ANEXO · DEVER LEGAL',
+  title: 'Privacidade do site | O Outro Manifesto Cypherpunk',
   description:
-    'Política de privacidade do site O Outro Manifesto Cypherpunk: o que coletamos (e-mail e analytics anônimo), por quê, e como pedir exclusão. Honramos o "Não me rastreie".',
+    'O que o site do livro coleta (e-mail e estatística anônima), por quê e como pedir a exclusão. O "Não me rastreie" do seu navegador é respeitado.',
   tag: 'Anexo · dever legal',
   h2a: 'PRIVACIDADE ',
   h2b: '(de verdade)',

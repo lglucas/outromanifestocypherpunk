@@ -1,12 +1,9 @@
 // Home (ARQUIVO Nº 0001) — PT. Sprint D3.
-import { LAUNCH_DATE } from '../../config/links';
-
-const SITE = 'https://outromanifesto.space';
 
 export const home = {
-  title: 'ARQUIVO Nº 0001 — VOCÊ',
+  title: 'O Outro Manifesto Cypherpunk | Lucas Lopes Galvão',
   description:
-    'Você deixou de ser cidadão. Virou usuário. O Outro Manifesto Cypherpunk — por que a tecnologia que prometia libertar virou o braço mais eficiente de controle. Na Amazon em 31/12/2026; livre (CC BY-SA 4.0) em 22/05/2028.',
+    'Por que a tecnologia que prometia libertar virou braço do controle. Um livro de Lucas Lopes Galvão sobre privacidade, vigilância, Bitcoin e IA.',
   h1: ['ARQUIVO Nº ', ' — '],
   names: ['PERFIL', 'PRODUTO', 'PADRÃO'],
   before: 'ANTES DE VOCÊ',
@@ -27,19 +24,6 @@ export const home = {
   sloganB: 'E ainda transformou isso numa palestra de inovação.',
   hintA: 'abra os anexos · ',
   hintB: 'há oito relíquias escondidas',
-  jsonLd: [
-    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'O Outro Manifesto Cypherpunk', url: SITE, inLanguage: 'pt-BR' },
-    {
-      '@context': 'https://schema.org', '@type': 'Book', name: 'O Outro Manifesto Cypherpunk',
-      alternativeHeadline: 'por que a tecnologia que prometia libertar virou braço do controle',
-      author: { '@type': 'Person', name: 'Lucas Lopes Galvão' }, inLanguage: 'pt-BR',
-      about: 'privacidade, vigilância, criptografia, blockchain, inteligência artificial',
-      isAccessibleForFree: false,
-      datePublished: LAUNCH_DATE,
-      image: `${SITE}/capa/capa-2027-pt-800.webp`,
-      url: SITE,
-    },
-  ] as Record<string, unknown>[],
 };
 
 export type HomeContent = typeof home;

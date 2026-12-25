@@ -11,7 +11,7 @@ const launched = isLaunched();
 <div class="cta-stamps">
   {buy && <a class="cta-main" href={buy} target="_blank" rel="noopener">{launched ? d.ctaAmazon : d.ctaPreorder}</a>}
   {buy && !launched && <span class="cta-when">{d.ctaPreorderWhen}</span>}
-  <a class={buy ? 'cta-alt' : 'cta-main'} href={pathFor('download', lang)}>{d.ctaNotify}</a>
+  <a class={buy ? 'cta-alt' : 'cta-main'} href={pathFor('download', lang)}>{launched ? d.ctaNotifyFree : d.ctaNotify}</a>
   {!buy && <span class="cta-when">{d.ctaAmazonSoon}</span>}
 </div>
 <p class="cta-note">{d.freeNote}</p>

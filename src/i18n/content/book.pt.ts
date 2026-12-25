@@ -1,8 +1,8 @@
 // Anexo A (o livro) — PT. Sprint D3.
 export const book = {
-  title: 'ANEXO A · O DOCUMENTO',
+  title: 'Livro sobre privacidade, Bitcoin e IA | Lucas Lopes Galvão',
   description:
-    'O documento: 7 capítulos + conclusão + manifesto sobre como criptografia, blockchain e IA viraram vigilância. Leia os trechos interceptados. Na Amazon em 31/12/2026; livre (CC BY-SA 4.0) em 22/05/2028.',
+    'Sete capítulos e um manifesto sobre como criptografia, blockchain e inteligência artificial viraram vigilância. Leia trechos do livro.',
   tag: 'Anexo A · evidência apreendida',
   h2a: 'O ',
   h2b: 'DOCUMENTO',

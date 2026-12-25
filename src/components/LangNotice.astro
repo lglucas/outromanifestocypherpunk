@@ -1,0 +1,16 @@
+---
+// Aviso "esta página também existe em…", no idioma do navegador. Substitui o redirecionamento nas páginas internas.
+import { pathFor, type Lang, type RouteKey } from '../i18n/routes';
+interface Props { lang: Lang; routeKey: RouteKey }
+const { lang, routeKey } = Astro.props;
+const other: Lang = lang === 'en' ? 'pt' : 'en';
+const text = { pt: ['Esta página também existe em português.', 'Ler em português'], en: ['This page is also in English.', 'Read it in English'] }[other];
+---
+<aside class="lang-notice" lang={other === 'pt' ? 'pt-BR' : 'en'}>
+  {text[0]} <a href={`${pathFor(routeKey, other)}?lang=${other}`} hreflang={other === 'pt' ? 'pt-BR' : 'en'}>{text[1]}</a>
+</aside>
+
+<style>
+  .lang-notice { padding: 6px 18px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--osso); background: #14181c; border-bottom: 1px solid #2c3137; }
+  .lang-notice a { display: inline-block; padding: 6px 4px; color: var(--brasa2); font-weight: 600; }
+</style>
