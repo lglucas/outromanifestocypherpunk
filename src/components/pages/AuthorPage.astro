@@ -10,11 +10,14 @@ import CtaStamps from '../dossie/CtaStamps.astro';
 import { author as pt } from '../../i18n/content/author.pt';
 import { author as en } from '../../i18n/content/author.en';
 import { pathFor, type Lang } from '../../i18n/routes';
+import { AUTHOR_LINKS as at } from '../../config/author-links';
+import { jsonLd } from '../../config/structured-data';
+import { isLaunched } from '../../config/links';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = lang === 'en' ? en : pt;
 ---
-<DossieFrame lang={lang} routeKey="author" title={c.title} description={c.description} ogType="profile" jsonLd={c.jsonLd}>
+<DossieFrame lang={lang} routeKey="author" title={c.title} description={c.description} ogType="profile" jsonLd={jsonLd('author', lang, isLaunched())}>
   <div class="folha-tag">{c.tag}</div>
   <h1 class="block">{c.h2a}<span class="accent">{c.h2b}</span></h1>
   <p class="docsub" style="max-width:620px;">{c.docsub}</p>
@@ -37,6 +40,15 @@ const c = lang === 'en' ? en : pt;
       ))}
       <p class="papel" id="gaveta" hidden>{c.drawerText}</p>
       <div class="field"><span class="k">{c.afterK}</span><span class="v"><Fragment set:html={c.afterHtml} /> <button type="button" class="oraculo" data-oracle data-note={c.oracleNote}>{c.oracle.map((o, i) => <>{i > 0 && ' · '}<span>{o}</span></>)}</button> <Stamp tone="cold" rot={3}>COMPLIANCE.CC</Stamp></span><span class="aviso" data-oracle-note role="status"></span></div>
+
+      <div class="field onde"><span class="k">{c.whereK}</span>
+        <ul class="v">
+          <li><a href={at.site} target="_blank" rel="me noopener">lucasgalvao.com.br</a> <span>{c.where.site}</span></li>
+          <li><a href={at.office} target="_blank" rel="noopener">lg.adv.br</a> <span>{c.where.office}</span></li>
+          <li><a href={at.linkedin} target="_blank" rel="me noopener">LinkedIn</a> · <a href={at.github} target="_blank" rel="me noopener">GitHub</a></li>
+          <li><a href={at.thesis} target="_blank" rel="noopener">{c.where.thesis}</a></li>
+        </ul>
+      </div>
 
       <div class="folha-tag">{c.confessionTag}</div>
       <RedactBlock scroll>
@@ -105,6 +117,11 @@ const c = lang === 'en' ? en : pt;
   .oraculo span { opacity: .75; transition: color .12s, opacity .12s, text-shadow .12s; }
   .oraculo :global(.aceso) { opacity: 1; color: var(--brasa2); text-shadow: 0 0 12px rgba(224, 115, 31, .7); }
   .aviso { display: block; min-height: 1.5em; margin-top: 6px; font-size: 12.5px; color: var(--cinza-morto); }
+  .onde ul { list-style: none; margin: 0; padding: 0; }
+  .onde a { display: inline-block; padding: 5px 0; color: var(--brasa2); text-underline-offset: 3px; }
+  .onde li + li { margin-top: 4px; }
+  .onde li span { font-size: 14px; color: var(--cinza-morto); }
+  @media (max-width: 600px) { .onde li span { display: block; margin-top: -4px; } }
   .field :global(.grifo) { background: linear-gradient(transparent 55%, rgba(224, 115, 31, .42) 55%); }
   .testimony :global(.redact.tenta)::after { clip-path: inset(0 55% 0 0); opacity: 1; }
   .testimony :global(.redact) { cursor: pointer; }

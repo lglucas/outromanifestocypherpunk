@@ -2,9 +2,9 @@
 import type { PrivacyContent } from './privacy.pt';
 
 export const privacy: PrivacyContent = {
-  title: 'ANNEX · LEGAL DUTY',
+  title: 'Site privacy | The Other Cypherpunk Manifesto',
   description:
-    'Privacy policy for The Other Cypherpunk Manifesto site: what we collect (email and anonymous analytics), why, and how to have it deleted. We honor "Do Not Track".',
+    'What the book’s site collects (email and anonymous statistics), why, and how to have it deleted. Your browser’s "Do Not Track" setting is honored.',
   tag: 'Annex · legal duty',
   h2a: 'PRIVACY ',
   h2b: '(for real)',

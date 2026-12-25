@@ -1,14 +1,8 @@
 // Anexo B (o autor/informante) — PT. Sprint D3. Campos "Html" aceitam HTML inline simples.
 export const author = {
-  title: 'ANEXO B · O INFORMANTE',
+  title: 'Lucas Lopes Galvão, advogado e programador | O autor',
   description:
-    'O informante: o advogado-programador que construiu máquinas de compliance e vigilância — e agora entrega o dossiê. Mais um manifesto cypherpunk, de quem esteve dos dois lados.',
-  jsonLd: {
-    '@context': 'https://schema.org', '@type': 'Person', name: 'Lucas Lopes Galvão',
-    jobTitle: 'Advogado e programador', nationality: 'BR',
-    description: 'Advogado (Direito Europeu e Alemão, UFRGS/PUCRS) e programador; autor de "O Outro Manifesto Cypherpunk".',
-    url: 'https://outromanifesto.space/autor',
-  } as Record<string, unknown>,
+    'Quem é Lucas Lopes Galvão: advogado, programador, mestre em Direito Europeu e Alemão e autor de O Outro Manifesto Cypherpunk. Onde encontrá-lo.',
   tag: 'Anexo B · fonte do vazamento',
   h2a: 'O ',
   h2b: 'INFORMANTE',
@@ -26,6 +20,8 @@ export const author = {
     { k: 'Credenciais', vHtml: 'advogado · 10+ anos de advocacia · 30 anos escrevendo código · mestre em Direito Europeu e Alemão (UFRGS / PUCRS)', big: false },
     { k: 'Tese de mestrado (2017–2019)', vHtml: '"Privacidade na Blockchain" — defendeu a privacidade como <span class="grifo">direito fundamental</span>.', big: false },
   ],
+  whereK: 'Onde me encontrar',
+  where: { site: 'site pessoal', office: 'Lopes Galvão Advogados, meu escritório', thesis: 'ler a dissertação' },
   afterK: 'Depois',
   afterHtml:
     'Fundou um oráculo de compliance que faz screening de um bilhão de transações por semana. Veredito por carteira:',

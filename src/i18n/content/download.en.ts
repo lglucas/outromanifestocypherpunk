@@ -2,15 +2,17 @@
 import type { DownloadContent } from './download.pt';
 
 export const download: DownloadContent = {
-  title: 'ANNEX C · RELEASE',
+  title: 'Free on 22 May 2028 | The Other Cypherpunk Manifesto',
   description:
-    'The Other Cypherpunk Manifesto: on Amazon December 31, 2026; free release (PDF and EPUB, CC BY-SA 4.0) on 22 May 2028, Bitcoin Pizza Day. Leave your email and get notified on both dates.',
+    'The book goes free on 22 May 2028, in PDF and EPUB, under CC BY-SA 4.0. Until then, it is on Amazon. Leave your email and get notified.',
   tag: 'Annex C · release',
   h2a: 'THE ',
   h2b: 'RELEASE',
   h3: 'Scheduled declassification',
   introHtml:
     'For now, the document is <strong>© all rights reserved</strong>. It comes out on <strong>Amazon</strong> first, on <strong>December 31, 2026</strong>. On <strong>22 May 2028</strong> — Bitcoin Pizza Day — it goes properly free: <strong>PDF and EPUB under CC BY-SA 4.0</strong>, to copy, study and pass around. Leave a contact channel and we’ll ping you on both dates: the launch and the release.',
+  introLaunchedHtml:
+    'The document is <strong>© all rights reserved</strong> and is out now on <strong>Amazon</strong>. On <strong>22 May 2028</strong> — Bitcoin Pizza Day — it goes properly free: <strong>PDF and EPUB under CC BY-SA 4.0</strong>, to copy, study and pass around. Leave a contact channel and we’ll ping you on release day.',
   placeholder: 'your-email@encrypted.domain',
   emailAria: 'your email',
   button: 'Notify me',
@@ -22,6 +24,7 @@ export const download: DownloadContent = {
   inside: { open: 'see what the button sends', note: 'This is what leaves your browser, and nothing else. The server adds the date and the consent text.' },
   daysLeft: '{n} days left',
   freeStamp: 'Free on 22 May 2028',
+  okLaunched: '► CHANNEL REGISTERED. YOU WILL HEAR FROM US ON RELEASE DAY. NO DATA INFERRED.',
   hintA: '© all rights reserved · CC BY-SA 4.0 on 22 May 2028 · ',
   hintB: "don't trust, verify",
   leadName: 'reader (release)',

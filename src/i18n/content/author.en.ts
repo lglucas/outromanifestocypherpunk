@@ -2,16 +2,9 @@
 import type { AuthorContent } from './author.pt';
 
 export const author: AuthorContent = {
-  title: 'ANNEX B · THE INFORMANT',
+  title: 'Lucas Lopes Galvão, lawyer and programmer | The author',
   description:
-    'The informant: the lawyer-programmer who built compliance and surveillance machines — and is now handing over the dossier. One more cypherpunk manifesto, from someone who has worked both sides.',
-  jsonLd: {
-    '@context': 'https://schema.org', '@type': 'Person', name: 'Lucas Lopes Galvão',
-    jobTitle: 'Lawyer and programmer', nationality: 'BR',
-    description:
-      'Lawyer (European and German Law, UFRGS/PUCRS) and programmer; author of "The Other Cypherpunk Manifesto".',
-    url: 'https://outromanifesto.space/en/author',
-  },
+    'Who is Lucas Lopes Galvão: lawyer, programmer, master’s in European and German Law, author of The Other Cypherpunk Manifesto. And where to find the author.',
   tag: 'Annex B · source of the leak',
   h2a: 'THE ',
   h2b: 'INFORMANT',
@@ -29,6 +22,8 @@ export const author: AuthorContent = {
     { k: 'Credentials', vHtml: 'lawyer · 10+ years in practice · 30 years writing code · master’s in European and German Law (UFRGS / PUCRS)', big: false },
     { k: 'Master’s thesis (2017–2019)', vHtml: '"Privacy on the Blockchain" — made the case for privacy as a <span class="grifo">fundamental right</span>.', big: false },
   ],
+  whereK: 'Where to find me',
+  where: { site: 'personal site', office: 'Lopes Galvão Advogados, my law office', thesis: 'read the thesis (in Portuguese)' },
   afterK: 'Then',
   afterHtml:
     'Founded a compliance oracle that screens a billion transactions a week. Verdict per wallet:',

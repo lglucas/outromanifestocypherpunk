@@ -5,5 +5,6 @@ declare namespace App {
     visitor: import('./features/visitor-data/types').ServerVisitorData;
     showTerminal: boolean;
     isCrawler: boolean;
+    suggestLang: boolean;
   }
 }

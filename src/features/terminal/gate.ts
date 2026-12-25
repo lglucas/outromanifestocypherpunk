@@ -14,7 +14,8 @@ export function shouldShowTerminal({ path, hasPassed, isCrawler, reopen = false 
   return path === '/' || path === '/en' || path === '/en/';
 }
 
-const BOT_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|preview/i;
+// Os *-user leem a página a pedido de alguém num assistente de IA; o WhatsApp, para montar a prévia do link.
+const BOT_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|preview|(chatgpt|claude|perplexity)-user|^whatsapp\//i;
 export function isCrawlerUA(ua: string | null): boolean {
   return !!ua && BOT_RE.test(ua);
 }

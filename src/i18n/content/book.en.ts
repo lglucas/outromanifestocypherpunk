@@ -3,9 +3,9 @@
 import type { BookContent } from './book.pt';
 
 export const book: BookContent = {
-  title: 'ANNEX A · THE DOCUMENT',
+  title: 'A Book on Privacy, Bitcoin and AI | Lucas Lopes Galvão',
   description:
-    'The document: 7 chapters + conclusion + manifesto on how cryptography, blockchain and AI turned into surveillance. Read the intercepted excerpts. On Amazon December 31, 2026; free (CC BY-SA 4.0) on 22 May 2028.',
+    'Seven chapters and a manifesto on how cryptography, blockchain and artificial intelligence turned into surveillance. Read excerpts from the book.',
   tag: 'Annex A · seized evidence',
   h2a: 'THE ',
   h2b: 'DOCUMENT',

@@ -6,28 +6,32 @@
 
 **por que a tecnologia que prometia libertar virou braço do controle**
 
-[![License](https://img.shields.io/badge/conteúdo-CC%20BY--SA%204.0-e0902f?style=flat-square)](https://creativecommons.org/licenses/by-sa/4.0/)
+[![Livro](https://img.shields.io/badge/livro-©%20·%20CC%20BY--SA%20em%2022%2F05%2F2028-e0902f?style=flat-square)](https://outromanifesto.space/download)
 [![Astro](https://img.shields.io/badge/Astro-5-bc52ee?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
 [![Tailwind](https://img.shields.io/badge/Tailwind-4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![i18n](https://img.shields.io/badge/i18n-PT%20·%20EN%20·%20DE-3E5A6E?style=flat-square)](#-internacionalização)
+[![i18n](https://img.shields.io/badge/i18n-PT%20·%20EN-3E5A6E?style=flat-square)](#-internacionalização)
 [![Deploy](https://img.shields.io/badge/deploy-Docker%20→%20GHCR%20→%20VPS-2b3b4a?style=flat-square&logo=docker&logoColor=white)](#-deploy)
-[![Status](https://img.shields.io/badge/status-em%20desenvolvimento-c0392b?style=flat-square)](#)
+[![Status](https://img.shields.io/badge/status-no%20ar-2e7d32?style=flat-square)](https://outromanifesto.space)
 
 </div>
 
 ---
 
-Site **trilíngue (PT/EN/DE)** que apresenta e distribui o livro *O Outro Manifesto Cypherpunk*, de **Lucas Lopes Galvão** — **gratuito** (CC BY-SA 4.0) e também na **Amazon**.
+Site **bilíngue (PT/EN)** do livro *O Outro Manifesto Cypherpunk*, de [**Lucas Lopes Galvão**](https://lucasgalvao.com.br).
+
+- **Português:** [na Amazon.com.br](https://www.amazon.com.br/dp/B0HV15N64P)
+- **English:** [*The Other Cypherpunk Manifesto* on Amazon](https://www.amazon.com/dp/B0HTKV9WHV)
+- **Lançamento:** 31/12/2026. **Livre** (PDF e EPUB, CC BY-SA 4.0) em **22/05/2028**.
 
 ## ✦ Sobre
 
 O site é a frente de **divulgação** do livro. Três objetivos, nesta ordem:
 
 1. **Plataforma do autor** — hub de credibilidade.
-2. **Download grátis** com captura de e-mail (lista de leitores).
-3. **Levar à Amazon** (Kindle).
+2. **Levar à Amazon** (Kindle).
+3. **Lista de leitores**, avisada no lançamento e na liberação gratuita.
 
-> O conteúdo do livro é distribuído sob **Creative Commons BY-SA 4.0**. Gratuito na distribuição ≠ sem licença.
+> Até 22/05/2028, o livro é **© todos os direitos reservados**. Nessa data passa a **Creative Commons BY-SA 4.0**.
 
 ## ⚙️ Stack
 
@@ -59,7 +63,6 @@ npm run preview  # node ./dist/server/entry.mjs
 |---|---|
 | 🇧🇷 Português (padrão) | `/` |
 | 🇬🇧 English | `/en` |
-| 🇩🇪 Deutsch | `/de` |
 
 Dicionários em `src/i18n/`; textos longos em MDX por idioma.
 
@@ -77,7 +80,7 @@ git tag vX.Y.Z && git push origin main --tags
 
 ```text
 src/
-├── pages/        rotas (PT em /, EN em /en, DE em /de)
+├── pages/        rotas (PT em /, EN em /en)
 ├── i18n/         dicionários
 ├── layouts/      Base.astro
 └── components/   LanguageSwitcher, …
@@ -87,7 +90,7 @@ deploy/           docker-compose.livro.yml · vps-deploy.sh
 
 ## 📄 Licença
 
-- **Conteúdo do livro:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- **Conteúdo do livro:** © todos os direitos reservados até 22/05/2028; depois, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - **Código do site:** ver `LICENSE` (a definir)
 
 ---

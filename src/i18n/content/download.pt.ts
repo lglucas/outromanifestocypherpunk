@@ -1,8 +1,8 @@
 // Anexo C (lançamento + liberação em 22/05/2028) — PT. Sprint D3 (licença D-034/D-035).
 export const download = {
-  title: 'ANEXO C · LIBERAÇÃO',
+  title: 'Livre em 22/05/2028 | O Outro Manifesto Cypherpunk',
   description:
-    'O Outro Manifesto Cypherpunk: lançamento na Amazon em 31/12/2026; liberação gratuita (PDF e EPUB, CC BY-SA 4.0) em 22/05/2028, Bitcoin Pizza Day. Deixe seu e-mail e seja avisado das duas datas.',
+    'O livro fica livre em 22/05/2028, em PDF e EPUB, sob CC BY-SA 4.0. Até lá, está na Amazon. Deixe seu e-mail e receba o aviso.',
   tag: 'Anexo C · liberação',
   h2a: 'A ',
   h2b: 'LIBERAÇÃO',
@@ -10,6 +10,9 @@ export const download = {
   // HTML inline simples (<strong>)
   introHtml:
     'Por enquanto, o documento é <strong>© todos os direitos reservados</strong>. Sai primeiro na <strong>Amazon</strong>, em <strong>31 de dezembro de 2026</strong>. Em <strong>22 de maio de 2028</strong> — o Bitcoin Pizza Day — vira livre de verdade: <strong>PDF e EPUB sob CC BY-SA 4.0</strong>, pra copiar, estudar e redistribuir. Deixe um canal de contato e seja avisado nas duas datas: o lançamento e a liberação.',
+  // A partir do lançamento.
+  introLaunchedHtml:
+    'O documento é <strong>© todos os direitos reservados</strong> e já está na <strong>Amazon</strong>. Em <strong>22 de maio de 2028</strong> — o Bitcoin Pizza Day — vira livre de verdade: <strong>PDF e EPUB sob CC BY-SA 4.0</strong>, pra copiar, estudar e redistribuir. Deixe um canal de contato e seja avisado no dia da liberação.',
   placeholder: 'seu-email@dominio.cifrado',
   emailAria: 'seu e-mail',
   button: 'Quero ser avisado',
@@ -21,6 +24,7 @@ export const download = {
   inside: { open: 'ver o que o botão envia', note: 'É isto que sai do seu navegador, e nada mais. O servidor acrescenta a data e o texto do aceite.' },
   daysLeft: 'faltam {n} dias',
   freeStamp: 'Livre em 22/05/2028',
+  okLaunched: '► CANAL REGISTRADO. VOCÊ SERÁ AVISADO NO DIA DA LIBERAÇÃO. NENHUM DADO INFERIDO.',
   hintA: '© todos os direitos reservados · CC BY-SA 4.0 em 22/05/2028 · ',
   hintB: "don't trust, verify",
   leadName: 'leitor (liberação)',

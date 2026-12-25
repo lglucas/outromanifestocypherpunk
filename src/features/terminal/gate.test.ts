@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { shouldShowTerminal, GATE_COOKIE } from './gate';
+import { shouldShowTerminal, isCrawlerUA, GATE_COOKIE } from './gate';
 
 describe('shouldShowTerminal', () => {
   it('mostra o terminal na home sem cookie, humano', () => {
@@ -22,6 +22,10 @@ describe('shouldShowTerminal', () => {
     expect(shouldShowTerminal({ path: '/', hasPassed: true, isCrawler: false, reopen: true })).toBe(true);
     expect(shouldShowTerminal({ path: '/livro', hasPassed: true, isCrawler: false, reopen: true })).toBe(false);
     expect(shouldShowTerminal({ path: '/', hasPassed: true, isCrawler: true, reopen: true })).toBe(false);
+  });
+  it('leitor de assistente de IA e prévia do WhatsApp contam como robô; gente, não', () => {
+    for (const ua of ['Mozilla/5.0 (compatible; ChatGPT-User/1.0)', 'Claude-User/1.0', 'Perplexity-User/1.0', 'WhatsApp/2.24.1 A']) expect(isCrawlerUA(ua)).toBe(true);
+    expect(isCrawlerUA('Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0 Safari/537.36')).toBe(false);
   });
   it('expõe o nome do cookie', () => {
     expect(GATE_COOKIE).toBe('livro_entered');

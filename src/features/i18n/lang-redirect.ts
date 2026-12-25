@@ -13,7 +13,8 @@ export interface LangRequest {
 }
 
 export type LangDecision =
-  | { type: 'none' }
+  /** suggest: a página existe no idioma do visitante; a moldura mostra um aviso com link. */
+  | { type: 'none'; suggest?: Lang }
   | { type: 'redirect'; location: string; setCookie?: Lang };
 
 function withQuery(path: string, params: URLSearchParams): string {
@@ -35,9 +36,13 @@ export function decideLang(req: LangRequest): LangDecision {
     return { type: 'redirect', location: withQuery(pathFor(route.key, chosen), params), setCookie: chosen };
   }
 
-  // 2. Detecção: só em páginas PT. Páginas /en/* nunca redirecionam.
-  if (route.lang !== 'pt' || req.isCrawler) return { type: 'none' };
+  // 2. Detecção: só a home PT redireciona. Nas outras, quem abriu o link lê o que pediu e vê um aviso.
+  if (req.isCrawler) return { type: 'none' };
   const wanted: Lang = isLang(req.cookieLang) ? req.cookieLang : preferredLang(req.acceptLanguage);
-  if (wanted === 'en') return { type: 'redirect', location: withQuery(pathFor(route.key, 'en'), params) };
-  return { type: 'none' };
+  if (wanted === route.lang) return { type: 'none' };
+  if (route.key === 'home' && wanted === 'en') {
+    return { type: 'redirect', location: withQuery(pathFor('home', 'en'), params) };
+  }
+  // Sem preferência declarada (nem cookie nem navegador) não há o que sugerir.
+  return isLang(req.cookieLang) || req.acceptLanguage ? { type: 'none', suggest: wanted } : { type: 'none' };
 }
