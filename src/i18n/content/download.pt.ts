@@ -2,14 +2,14 @@
 export const download = {
   title: 'ANEXO C · LIBERAÇÃO',
   description:
-    'O Outro Manifesto Cypherpunk: lançamento na Amazon em breve; liberação gratuita (PDF e EPUB, CC BY-SA 4.0) em 22/05/2028, Bitcoin Pizza Day. Deixe seu e-mail e seja avisado das duas datas.',
+    'O Outro Manifesto Cypherpunk: lançamento na Amazon em 31/12/2026; liberação gratuita (PDF e EPUB, CC BY-SA 4.0) em 22/05/2028, Bitcoin Pizza Day. Deixe seu e-mail e seja avisado das duas datas.',
   tag: 'Anexo C · liberação',
   h2a: 'A ',
   h2b: 'LIBERAÇÃO',
   h3: 'Desclassificação programada',
   // HTML inline simples (<strong>)
   introHtml:
-    'Por enquanto, o documento é <strong>© todos os direitos reservados</strong>. Sai primeiro na <strong>Amazon</strong>. Em <strong>22 de maio de 2028</strong> — o Bitcoin Pizza Day — vira livre de verdade: <strong>PDF e EPUB sob CC BY-SA 4.0</strong>, pra copiar, estudar e redistribuir. Deixe um canal de contato e seja avisado nas duas datas: o lançamento e a liberação.',
+    'Por enquanto, o documento é <strong>© todos os direitos reservados</strong>. Sai primeiro na <strong>Amazon</strong>, em <strong>31 de dezembro de 2026</strong>. Em <strong>22 de maio de 2028</strong> — o Bitcoin Pizza Day — vira livre de verdade: <strong>PDF e EPUB sob CC BY-SA 4.0</strong>, pra copiar, estudar e redistribuir. Deixe um canal de contato e seja avisado nas duas datas: o lançamento e a liberação.',
   placeholder: 'seu-email@dominio.cifrado',
   emailAria: 'seu e-mail',
   button: 'Quero ser avisado',

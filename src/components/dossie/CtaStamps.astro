@@ -5,11 +5,12 @@ import { pathFor } from '../../i18n/routes';
 import { t, langOf } from '../../i18n/ui';
 const lang = langOf(Astro.currentLocale);
 const d = t(lang);
+const buy = AMAZON_URL[lang];
 ---
 <div class="cta-stamps">
-  {AMAZON_URL && <a class="cta-main" href={AMAZON_URL} target="_blank" rel="noopener">{d.ctaAmazon}</a>}
-  <a class={AMAZON_URL ? 'cta-alt' : 'cta-main'} href={pathFor('download', lang)}>{d.ctaNotify}</a>
-  {!AMAZON_URL && <span class="cta-when">{d.ctaAmazonSoon}</span>}
+  {buy && <a class="cta-main" href={buy} target="_blank" rel="noopener">{d.ctaAmazon}</a>}
+  <a class={buy ? 'cta-alt' : 'cta-main'} href={pathFor('download', lang)}>{d.ctaNotify}</a>
+  {!buy && <span class="cta-when">{d.ctaAmazonSoon}</span>}
 </div>
 <p class="cta-note">{d.freeNote}</p>
 

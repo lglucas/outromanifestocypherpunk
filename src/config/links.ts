@@ -1,3 +1,6 @@
-// Link da Amazon. Hoje `null` → CTAs mostram "Adquirir na Amazon — em breve" (desabilitado).
-// Quando o livro for publicado, troque por uma URL string → CTAs viram link ativo (num lugar só).
-export const AMAZON_URL: string | null = null;
+// Lançamento e links da Amazon, um por edição. Com `null`, o site mostra a data e o botão "Avise-me".
+// Quando a página da Amazon existir, troque por uma URL: "Comprar" vira o botão principal naquele idioma.
+import type { Lang } from '../i18n/routes';
+
+export const LAUNCH_DATE = '2026-12-31';
+export const AMAZON_URL: Record<Lang, string | null> = { pt: null, en: null };

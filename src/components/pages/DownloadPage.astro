@@ -13,6 +13,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = lang === 'en' ? en : pt;
 const d = t(lang);
+const buy = AMAZON_URL[lang];
 const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg });
 ---
 <DossieFrame lang={lang} routeKey="download" title={c.title} description={c.description}>
@@ -34,8 +35,8 @@ const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg });
 
     <div class="cta-stamps">
       <span class="cta-stamp cta-free cta-disabled"><span class="ink"></span>{c.freeStamp}</span>
-      {AMAZON_URL ? (
-        <a class="cta-stamp cta-buy" href={AMAZON_URL} target="_blank" rel="noopener"><span class="ink"></span>{d.ctaAmazon}</a>
+      {buy ? (
+        <a class="cta-stamp cta-buy" href={buy} target="_blank" rel="noopener"><span class="ink"></span>{d.ctaAmazon}</a>
       ) : (
         <span class="cta-stamp cta-buy cta-disabled"><span class="ink"></span>{d.ctaAmazonSoon}</span>
       )}
