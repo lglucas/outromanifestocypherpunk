@@ -1,0 +1,52 @@
+---
+// Três medidores da ficha: sobem ao entrar na tela e explicam, com o livro, o que cada nota descreve.
+import { subject as pt } from '../../i18n/content/subject.pt';
+import { subject as en } from '../../i18n/content/subject.en';
+import { langOf } from '../../i18n/ui';
+const c = langOf(Astro.currentLocale) === 'en' ? en : pt;
+---
+<div class="scores">
+  {c.scores.map((s) => (
+    <details class:list={['score', `k-${s.kind}`, { danger: s.danger }]} data-score data-steps={JSON.stringify(s.steps)}>
+      <summary>
+        <span class="lbl">{s.lbl}</span>
+        <span class="val" data-val>{s.val}</span>
+        <span class="cells" aria-hidden="true">{Array.from({ length: s.cells }, (_, i) => <i class:list={{ on: i < s.on }} style={`--i:${i}`} />)}</span>
+        <span class="note" data-progress={s.danger ? '' : undefined}>{s.note}</span>
+        <span class="ask">{c.scoresHint}</span>
+      </summary>
+      <p class="why">{s.why} <em>{s.src}.</em></p>
+    </details>
+  ))}
+</div>
+<p class="scores-note">{c.scoresNote}</p>
+
+<script>
+  import { initScores } from '../../features/motion/scores';
+  initScores();
+</script>
+
+<style>
+  .scores { align-items: start; margin-bottom: 8px; }
+  .score { padding: 0; transition: border-color .25s, transform .25s, box-shadow .25s; }
+  .score[open], .score:hover { border-color: var(--brasa2); box-shadow: 0 0 22px rgba(224, 115, 31, .13); }
+  summary { display: grid; gap: 7px; padding: 16px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--brasa2); outline-offset: -3px; border-radius: 7px; }
+  .score .val { margin: 2px 0 0; font-size: clamp(25px, 2.7vw, 34px); min-height: 1em; }
+  .cells { display: flex; gap: 4px; height: 20px; }
+  .cells i { flex: 1; background: rgba(127, 160, 182, .14); transform: skewX(-14deg); transition: background .16s, box-shadow .16s; }
+  .cells i.on { background: var(--brasa2); }
+  .danger .cells i.on { background: var(--alarme-texto); }
+  .k-risk .cells { align-items: end; }
+  .k-risk .cells i { height: calc(28% + var(--i) * 18%); }
+  .cells i.hot { box-shadow: 0 0 12px var(--brasa2); }
+  .score .note { margin: 0; font-size: 12px; }
+  .ask { font-size: 12.5px; color: var(--brasa2); }
+  .ask::before { content: '+ '; } .score[open] .ask::before { content: '– '; }
+  .why { margin: 0; padding: 0 16px 16px; font-size: 14px; line-height: 1.6; color: var(--osso); }
+  .why em { font-style: normal; color: var(--aco2); }
+  .scores-note { margin: 0 0 24px; font-size: 13px; color: var(--cinza-morto); }
+  :global(html.motion) .score.done .cells i.on { animation: vivo 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * .13s); }
+  @keyframes vivo { 50% { opacity: .62; } }
+</style>

@@ -28,7 +28,7 @@ export function onVisible(el: Element, run: () => void, threshold = 0.35): void 
 /** Entrada única de cada [data-fx]. O texto já está na página: sem script ou congelado, nada some. */
 export async function initEntrances(doc: Document = document): Promise<void> {
   if (isFrozen(doc)) return;
-  const els = Array.from(doc.querySelectorAll<HTMLElement>('[data-fx]'));
+  const els = Array.from(doc.querySelectorAll<HTMLElement>('[data-fx], .folha-tag, .annexB .field'));
   els.forEach((el) => el.classList.add('fx-wait'));
   const show = (el: HTMLElement) => { el.classList.remove('fx-wait'); el.classList.add('fx-go'); };
   doc.addEventListener('livro:freeze', () => els.forEach(show), { once: true });

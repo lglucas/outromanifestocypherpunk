@@ -1,12 +1,28 @@
 ---
-// Seção dobrável (página apreendida). Port de 03-dossie.html.
-interface Props { title: string; seal?: string }
-const { title, seal = 'LACRADO' } = Astro.props;
+// Página apreendida: lacre que se rompe ao abrir. Botão de verdade, abre pelo teclado.
+interface Props { title: string; seal?: string; opened?: string; notch?: string; secret?: boolean }
+const { title, seal = 'LACRADO', opened = '', notch = '', secret = false } = Astro.props;
+const id = `dobra-${title.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`;
 ---
-<div class="fold">
-  <div class="fold-head" data-fold>
+<div class="fold" data-notch={notch || undefined} data-secret-fold={secret ? '' : undefined} data-lit hidden={secret}>
+  <button type="button" class="fold-head" data-fold aria-expanded="false" aria-controls={id}>
     <span>{title}</span>
-    <span><span class="seal">{seal}</span> <span class="chev">▸</span></span>
-  </div>
-  <div class="fold-body"><div class="fold-inner"><slot /></div></div>
+    <span class="lado">{notch && <i class="entalhe" aria-hidden="true">{notch}</i>}<span class="seal" data-opened={opened}><span>{seal}</span></span> <span class="chev" aria-hidden="true">▸</span></span>
+  </button>
+  <div class="fold-body" id={id}><div class="fold-inner"><slot /></div></div>
 </div>
+
+<style>
+  .fold-head { all: unset; box-sizing: border-box; width: 100%; min-height: 50px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; cursor: pointer; }
+  .fold-head:focus-visible { outline: 2px solid var(--brasa2); outline-offset: -3px; }
+  .lado { display: flex; align-items: center; gap: 12px; }
+  .entalhe { font-style: normal; font-size: 12px; color: var(--aco2); opacity: .55; }
+  .fold-head:is(:hover, :focus-visible) .entalhe { opacity: 1; color: var(--brasa2); }
+  .seal { display: inline-block; padding: 3px 8px; border: 1px solid currentColor; border-radius: 2px; }
+  .fold-head:hover .seal { rotate: -2deg; }
+  .fold-body { visibility: hidden; }
+  .fold.open .fold-body { visibility: visible; }
+  .seal { position: relative; }
+  .fold.rompido .seal { color: var(--brasa2); rotate: -4deg; }
+  .fold.rompido .seal::after { content: ''; position: absolute; left: -7px; right: -7px; top: 50%; height: 2px; rotate: -9deg; background: #0f1215; box-shadow: 0 -1px 0 var(--brasa); }
+</style>

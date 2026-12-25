@@ -16,6 +16,8 @@ import Crosshair from '../components/dossie/svg/Crosshair.astro';
 import AnarchistA from '../components/dossie/svg/AnarchistA.astro';
 import FreezeButton from '../components/dossie/FreezeButton.astro';
 import ReopenTerminal from '../components/ReopenTerminal.astro';
+import Relics from '../components/dossie/Relics.astro';
+import Vault from '../components/dossie/Vault.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import Seo from '../components/Seo.astro';
 import { UMAMI_SRC, UMAMI_WEBSITE_ID } from '../config/analytics';
@@ -41,6 +43,10 @@ const visitor = Astro.locals.isCrawler ? undefined : JSON.stringify(Astro.locals
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Seo title={title} description={description} lang={lang} routeKey={routeKey} type={ogType} jsonLd={jsonLd} />
+    <script is:inline>
+      // A palavra do cofre sai do endereço antes de a estatística ler a página.
+      if (location.hash.startsWith('#cofre')) { window.__cofre = location.hash; history.replaceState(null, '', location.pathname + location.search); }
+    </script>
     {UMAMI_WEBSITE_ID && <script defer is:inline src={UMAMI_SRC} data-website-id={UMAMI_WEBSITE_ID} data-do-not-track="true"></script>}
   </head>
   <body class="dossie-body paper-grain" data-visitor={visitor}>
@@ -78,12 +84,13 @@ const visitor = Astro.locals.isCrawler ? undefined : JSON.stringify(Astro.locals
       <footer class="protocol">
         <div class="proto-no">{d.protocol}</div>
         <div class="proto-no">{d.lastSweep} <span data-egg="operadora">—</span> · gpu <span data-egg="gpu">—</span></div>
-        <div class="ghost">{d.ghost}</div>
+        <Vault lang={lang} />
         <div class="authorline">
           Lucas Lopes Galvão · <a href={pathFor('author', lang)}>{d.informant}</a> ·
           <a href={pathFor('privacy', lang)}>{d.privacy}</a> ·
           <a href="https://outromanifesto.space">outromanifesto.space</a>
         </div>
+        <Relics lang={lang} routeKey={routeKey} />
         <ReopenTerminal />
       </footer>
     </div>
@@ -99,8 +106,10 @@ const visitor = Astro.locals.isCrawler ? undefined : JSON.stringify(Astro.locals
     </script>
     <script>
       import { initRedaction } from '../features/dossie/redaction';
+      import { initAmbient } from '../features/motion/ambient';
       import { fillEasterEggs } from '../features/dossie/fill-easter-eggs';
       initRedaction();
+      initAmbient();
       fillEasterEggs();
     </script>
   </body>

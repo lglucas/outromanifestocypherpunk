@@ -13,6 +13,8 @@ export const book: BookContent = {
     'Non-fiction. 7 chapters. The thesis: the technology that promised to set us free — cryptography, blockchain, AI — was captured by States and corporations and became the most efficient arm of control that ever existed. The pattern is structural, not an accident.',
   meta: '≈ 170 pages · 7 chapters + conclusion + manifesto · © all rights reserved · CC BY-SA 4.0 on 22 May 2028',
   indexTag: 'Evidence index',
+  broken: 'mismatch',
+  tamper: 'tamper with evidence',
   chapters: [
     ['CH 01', 'The internet that was never ours again'],
     ['CH 02', 'Privacy: the thing they tried to codify as a right'],
@@ -39,10 +41,15 @@ export const book: BookContent = {
       text: 'Privacy isn’t the right to hide something ugly. It’s the right to fuck up in peace, to be wrong, to change — and, for millions of people, it’s the right that comes before all the others: the right to go on existing.',
     },
   ],
+  opened: 'BROKEN',
+  secretPage: {
+    title: 'Page IV · Not in the inventory', seal: 'NO RECORD',
+    text: "Don't trust the State. Don't trust the company. Don't trust me. Verify.", link: 'Start with me: verify the informant',
+  },
   sampleTag: 'Seized sample',
   folds: [
     {
-      title: 'Page I · Chapter 1', seal: 'SEAL BROKEN',
+      title: 'Page I · Chapter 1', seal: 'SEALED',
       paras: [
         'This is where this book begins. Not with a state conspiracy. Not with a software bug. Not with a lone villain. With the banal fact that the largest privacy fine in history changed exactly nothing — because the problem was never one company. It was, and still is, an architecture. Let’s call it by the names it uses.',
       ],

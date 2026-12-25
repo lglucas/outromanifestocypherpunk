@@ -1,13 +1,13 @@
 ---
 // Tarja em bloco (abre de cima p/ baixo ao rolar). Opcional: botão REVELAR/RE-TARJAR. D3: i18n.
 import { t, langOf } from '../../i18n/ui';
-interface Props { withButton?: boolean }
-const { withButton = false } = Astro.props;
+interface Props { withButton?: boolean; retarja?: boolean; scroll?: boolean }
+const { withButton = false, retarja = false, scroll = false } = Astro.props;
 const d = t(langOf(Astro.currentLocale));
 ---
 <div class="redact-group">
-  <div class="redact-block">
-    <span class="declass-tag">{d.declassified}</span>
+  <div class="redact-block" data-scroll={scroll ? '' : undefined}>
+    {retarja ? <button type="button" class="declass-tag" data-retarja data-on={d.reclassified} data-off={d.declassified} aria-pressed="false">{d.declassified}</button> : <span class="declass-tag">{d.declassified}</span>}
     <slot />
   </div>
   {withButton && <button class="reveal-btn" data-reveal type="button">{d.reveal}</button>}

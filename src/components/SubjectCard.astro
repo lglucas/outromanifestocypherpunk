@@ -1,6 +1,7 @@
 ---
 // Ficha do sujeito (SUJEITO) no layout do protótipo. Valores reais preenchidos no cliente. D3: i18n.
 import HoodedFigure from './dossie/svg/HoodedFigure.astro';
+import Scores from './dossie/Scores.astro';
 import RedactBlock from './dossie/RedactBlock.astro';
 import { subject as pt } from '../i18n/content/subject.pt';
 import { subject as en } from '../i18n/content/subject.en';
@@ -14,11 +15,12 @@ const cams = STREET_CAMS.map(({ id, place, credit, tz }) => ({ id, place: place[
 <div class="subject-grid">
   <div data-live>
     <div class="field"><span class="k">{c.subject}</span><span class="v big"><span data-egg="nome" data-type>{c.placeholder}</span> <span style="color:var(--brasa2)">{c.you}</span></span></div>
-    <div class="field"><span class="k">{c.location}</span><span class="v" data-egg="localizacao" data-type>—</span></div>
-    <div class="field"><span class="k">{c.carrier}</span><span class="v" data-egg="operadora" data-type>—</span></div>
-    <div class="field"><span class="k">{c.device}</span><span class="v" data-egg="maquina" data-type>—</span></div>
-    <div class="field"><span class="k">{c.ip}</span><span class="v" data-egg="ip" data-type>—</span></div>
-    <div class="status-line"><span class="k">{c.prediction}</span><br /><span class="v" data-type>{c.predictionValue}</span></div>
+    <div class="field"><span class="k">{c.location} <i>{c.from.net}</i></span><span class="v" data-egg="localizacao" data-type>—</span></div>
+    <div class="field"><span class="k">{c.carrier} <i>{c.from.net}</i></span><span class="v" data-egg="operadora" data-type>—</span></div>
+    <div class="field"><span class="k">{c.device} <i>{c.from.browser}</i></span><span class="v" data-egg="maquina" data-type>—</span></div>
+    <div class="field"><span class="k">{c.ip} <i>{c.from.net}</i></span><span class="v" data-egg="ip" data-type>—</span></div>
+    <div class="status-line" data-prediction><span class="k">{c.prediction}</span><br /><span class="v" data-type>{c.predictionValue}</span> <span class="reav">{c.review}</span>
+      <span class="conf">{c.confidence}: <b data-conf>98%</b></span><span class="conf-bar" aria-hidden="true"><i data-conf-bar></i></span></div>
     <p class="origem">{c.source}</p>
   </div>
   <div>
@@ -40,15 +42,11 @@ const cams = STREET_CAMS.map(({ id, place, credit, tz }) => ({ id, place: place[
   </div>
 </div>
 
-<div class="scores" data-live>
-  {c.scores.map((s) => (
-    <div class={s.danger ? 'score danger' : 'score'}><div class="lbl">{s.lbl}</div><div class="val">{s.val}</div><div class="bars" data-type>{s.bars}</div><div class="note" data-progress={s.danger ? '' : undefined}>{s.note}</div></div>
-  ))}
-</div>
+<Scores />
 </div>
 
 <div class="folha-tag">{c.analystTag}</div>
-<RedactBlock>
+<RedactBlock retarja>
   <p style="margin:0;" set:html={c.analystNote} />
 </RedactBlock>
 
@@ -63,6 +61,15 @@ const cams = STREET_CAMS.map(({ id, place, credit, tz }) => ({ id, place: place[
 </script>
 
 <style>
+  .field .k i { float: right; font-style: normal; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0; text-transform: none; color: #8b949c; }
+  .status-line { position: relative; overflow: hidden; }
+  .conf { display: block; margin-top: 8px; font-size: 12.5px; color: var(--cinza-morto); }
+  .conf-bar { display: block; height: 3px; margin-top: 6px; background: rgba(255,255,255,.08); }
+  .conf-bar i { display: block; height: 100%; background: var(--alarme-texto); transform-origin: left; transition: scale .3s; }
+  .reav { display: none; margin-left: 8px; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: #3dff8a; }
+  :global(html.leu-tudo) .reav { display: inline-block; }
+  :global(html.leu-tudo) .status-line .v { text-decoration: line-through; text-decoration-color: var(--alarme); text-decoration-thickness: 2px; }
+
   .origem { margin: 12px 0 0; font-size: 13px; color: var(--cinza-morto); }
   .mug { aspect-ratio: 352 / 288; max-width: 440px; }
   .cap-faces, .cap-video, .cap-marks, .cap-target { position: absolute; opacity: 0; }

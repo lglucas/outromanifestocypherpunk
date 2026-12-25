@@ -1,0 +1,74 @@
+---
+// Frase do rodapé que esconde a porta: três toques derrubam a palavra e abrem o cofre. A senha só o servidor conhece.
+import { vault } from '../../i18n/content/vault';
+import type { Lang } from '../../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = vault[lang];
+---
+<button type="button" class="ghost" data-ghost data-hits="0" aria-label={c.ghost.map(([x]) => x).join('')}>
+  {c.ghost.map(([x, cai]) => (cai && lang === 'en'
+    ? <span class="cai"><span>now</span><span class="solta">here</span></span>
+    : <span class={cai ? 'cai' : undefined}>{x}</span>))}
+</button>
+
+<dialog class="cofre" data-vault data-text={JSON.stringify({ busy: c.busy, err: c.err, files: c.files })} aria-labelledby="cofre-t">
+  <div class="porta" aria-hidden="true"><i></i><i></i><i></i></div>
+  <form data-vault-form>
+    <h2 id="cofre-t">{c.title}</h2>
+    <p>{c.lead}</p>
+    <label for="cofre-s">{c.label}</label>
+    <div class="linha"><input id="cofre-s" name="code" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required /><button>{c.button}</button></div>
+    <p class="aviso" data-vault-msg role="status"></p>
+  </form>
+  <div class="aberto" data-vault-open hidden>
+    <h2 tabindex="-1">{c.openTitle}</h2>
+    <p>{c.openLead}</p>
+    <div class="arquivos" data-vault-files></div>
+    <p class="como">{c.how}</p>
+  </div>
+  <button type="button" class="fecha" data-vault-close>{c.close}</button>
+</dialog>
+
+<script>
+  import { initVault } from '../../features/vault/vault-client';
+  initVault();
+</script>
+
+<style>
+  .ghost { all: unset; box-sizing: border-box; font-family: 'Saira Stencil One', sans-serif; color: var(--alarme-texto); opacity: .5; font-size: clamp(16px, 3vw, 24px);
+    letter-spacing: .05em; margin: 12px 0; padding: 6px 0; transform: rotate(-1.5deg); display: inline-block; filter: blur(.4px); cursor: default; white-space: pre-wrap; }
+  .ghost:focus-visible { outline: 2px solid var(--osso); outline-offset: 4px; }
+  .ghost:hover { opacity: .75; }
+  .cai { display: inline-block; transform-origin: 0 100%; transition: transform .5s cubic-bezier(.4,1.6,.6,1), opacity .5s; }
+  .solta { display: inline-block; transition: margin .5s cubic-bezier(.4,1.6,.6,1); }
+  [data-hits='1'] .cai { transform: rotate(4deg); }
+  [data-hits='2'] .cai { transform: rotate(13deg) translateY(3px); }
+  [data-hits='3'] { opacity: 1; filter: none; color: var(--brasa2); }
+  [data-hits='3'] .cai { transform: rotate(80deg) translate(30px, 10px); opacity: 0; }
+  :global([lang='en']) [data-hits='3'] .cai { transform: none; opacity: 1; }
+  [data-hits='1'] .solta { margin-left: .08em; } [data-hits='2'] .solta { margin-left: .18em; } [data-hits='3'] .solta { margin-left: .45em; }
+
+  .cofre { margin: auto; width: min(560px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); padding: 30px 28px 24px; border: 2px solid var(--aco); border-radius: 10px; color: var(--osso);
+    background: radial-gradient(circle at 80% -10%, rgba(224,115,31,.2), transparent 55%), #0f1215; font-family: var(--font-mono); font-size: 15px; line-height: 1.6; }
+  .cofre::backdrop { background: rgba(2, 3, 4, .86); }
+  :global(html.motion) .cofre[open] { animation: abre .5s cubic-bezier(.2,.9,.3,1); }
+  @keyframes abre { from { opacity: 0; transform: perspective(900px) rotateY(-38deg) translateX(-40px); } }
+  h2 { margin: 0 0 10px; font-family: var(--font-display); font-size: 26px; letter-spacing: .02em; color: var(--brasa2); }
+  h2:focus { outline: none; }
+  p { margin: 0 0 16px; }
+  label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--aco2); }
+  .linha { display: flex; gap: 10px; flex-wrap: wrap; }
+  input { flex: 1 1 200px; min-width: 0; min-height: 48px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--osso); background: #050607; border: 1px solid var(--aco); border-radius: 4px; }
+  input:focus-visible, .cofre button:focus-visible, .arquivos :global(a:focus-visible) { outline: 2px solid var(--brasa2); outline-offset: 2px; }
+  .linha button, .arquivos :global(a) { min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 4px; cursor: pointer;
+    background: var(--brasa2); color: var(--vazio); font-family: var(--font-display); font-weight: 700; font-size: 16px; text-decoration: none; }
+  .arquivos { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; }
+  .aviso { min-height: 1.6em; margin: 12px 0 0; color: var(--alarme-texto); }
+  .como { font-size: 13.5px; color: var(--aco2); }
+  .fecha { all: unset; cursor: pointer; padding: 10px 0 0; font-size: 14px; color: var(--aco2); text-decoration: underline; text-underline-offset: 3px; }
+  .porta { position: absolute; top: 26px; right: 26px; display: flex; gap: 6px; }
+  .porta i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--aco); transition: background .3s, border-color .3s; }
+  .cofre.girando .porta i { background: var(--brasa); border-color: var(--brasa2); }
+  .cofre.livre .porta i { background: #3dff8a; border-color: #3dff8a; }
+</style>
