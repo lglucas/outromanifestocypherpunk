@@ -1,14 +1,22 @@
 import { describe, it, expect } from 'vitest';
-import { codeMatches, createLimiter, makeTicket, normalizeCode, readTicket } from './vault';
+import { codeMatches, createLimiter, makeTicket, normalizeCode, openedBy, readTicket } from './vault';
 
 describe('cofre', () => {
-  it('aceita a senha com acento, maiúscula ou espaço no lugar do hífen', () => {
-    expect(normalizeCode('  Lanterna BRASÃO 42 ')).toBe('lanterna-brasao-42');
+  it('aceita a senha com acento, maiúscula, espaço, apóstrofo ou tudo junto', () => {
+    expect(normalizeCode('  Lanterna BRASÃO 42 ')).toBe('lanternabrasao42');
     expect(codeMatches('Lanterna Brasão 42', 'lanterna-brasao-42')).toBe(true);
+    expect(codeMatches("lanterna'brasao42", 'lanterna-brasao-42')).toBe(true);
     expect(codeMatches('lanterna-brasao-43', 'lanterna-brasao-42')).toBe(false);
   });
   it('sem senha configurada, ou curta demais, nada abre', () => {
     for (const s of [undefined, '', 'abc']) for (const g of ['', 'abc', null, 7]) expect(codeMatches(g, s)).toBe(false);
+  });
+  it('cada idioma tem a sua senha, e uma que falte não abre nada', () => {
+    const both = { pt: 'porta-de-casa', en: 'front-door-key' };
+    expect(openedBy('Porta de casa', both)).toBe('pt');
+    expect(openedBy('front door key', both)).toBe('en');
+    expect(openedBy('outra coisa', both)).toBeNull();
+    for (const g of ['', undefined, 'front door key']) expect(openedBy(g, { pt: 'porta-de-casa', en: undefined })).toBeNull();
   });
   it('bloqueia depois de seis erros, só aquela origem, e libera com o tempo', () => {
     let t = 0;
