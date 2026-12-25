@@ -2,7 +2,7 @@
 // Anexo C (aviso de lançamento + liberação 22/05/2028), compartilhado por `/download` e `/en/download`. D3.
 import DossieFrame from '../../layouts/DossieFrame.astro';
 import LivingCover from '../dossie/LivingCover.astro';
-import { AMAZON_URL, LAUNCH_DATE } from '../../config/links';
+import { AMAZON_URL, LAUNCH_DATE, isLaunched } from '../../config/links';
 import { t } from '../../i18n/ui';
 import { pathFor } from '../../i18n/routes';
 import { CONSENT_STATEMENTS } from '../../features/lead-capture/consent';
@@ -14,6 +14,7 @@ const { lang } = Astro.props;
 const c = lang === 'en' ? en : pt;
 const d = t(lang);
 const buy = AMAZON_URL[lang];
+const launched = isLaunched();
 const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg, meter: c.meter });
 const daysTo = (date: string) => Math.max(0, Math.ceil((Date.parse(date) - Date.now()) / 86_400_000));
 const launchIn = daysTo(LAUNCH_DATE);
@@ -46,7 +47,7 @@ const lockNotes = { ...c.lock.notes, now: c.lock.notes.now.replace('{n}', daysTo
     <div class="cta-stamps">
       <button type="button" class="cta-stamp cta-free" data-peel="0"><span class="ink"></span>{c.freeStamp}</button>
       {buy ? (
-        <a class="cta-stamp cta-buy" href={buy} target="_blank" rel="noopener"><span class="ink"></span>{d.ctaAmazon}</a>
+        <a class="cta-stamp cta-buy" href={buy} target="_blank" rel="noopener"><span class="ink"></span>{launched ? d.ctaAmazon : d.ctaPreorder}{!launched && <small>{d.ctaPreorderWhen}</small>}</a>
       ) : (
         <span class="cta-stamp cta-buy cta-disabled"><span class="ink"></span>{d.ctaAmazonSoon}{launchIn > 0 && <small>{c.daysLeft.replace('{n}', String(launchIn))}</small>}</span>
       )}
