@@ -94,5 +94,5 @@ export async function runTerminal(root: HTMLElement, lang: Lang = 'pt') {
   }
   // O dossiê já está na página, por baixo: basta fechar e preencher a ficha.
   if (root.isConnected) ui.close();
-  fillEasterEggs();
+  await fillEasterEggs();
 }

@@ -7,14 +7,16 @@ import { subject as en } from '../i18n/content/subject.en';
 import { langOf } from '../i18n/ui';
 const c = langOf(Astro.currentLocale) === 'en' ? en : pt;
 ---
+<div data-live-file>
 <div class="subject-grid">
-  <div>
-    <div class="field"><span class="k">{c.subject}</span><span class="v big"><span data-egg="nome">{c.placeholder}</span> <span style="color:var(--brasa2)">{c.you}</span></span></div>
-    <div class="field"><span class="k">{c.location}</span><span class="v" data-egg="localizacao">—</span></div>
-    <div class="field"><span class="k">{c.carrier}</span><span class="v" data-egg="operadora">—</span></div>
-    <div class="field"><span class="k">{c.device}</span><span class="v" data-egg="maquina">—</span></div>
-    <div class="field"><span class="k">{c.ip}</span><span class="v" data-egg="ip">—</span></div>
-    <div class="status-line"><span class="k">{c.prediction}</span><br /><span class="v">{c.predictionValue}</span></div>
+  <div data-live>
+    <div class="field"><span class="k">{c.subject}</span><span class="v big"><span data-egg="nome" data-type>{c.placeholder}</span> <span style="color:var(--brasa2)">{c.you}</span></span></div>
+    <div class="field"><span class="k">{c.location}</span><span class="v" data-egg="localizacao" data-type>—</span></div>
+    <div class="field"><span class="k">{c.carrier}</span><span class="v" data-egg="operadora" data-type>—</span></div>
+    <div class="field"><span class="k">{c.device}</span><span class="v" data-egg="maquina" data-type>—</span></div>
+    <div class="field"><span class="k">{c.ip}</span><span class="v" data-egg="ip" data-type>—</span></div>
+    <div class="status-line"><span class="k">{c.prediction}</span><br /><span class="v" data-type>{c.predictionValue}</span></div>
+    <p class="origem">{c.source}</p>
   </div>
   <div>
     <div class="mug">
@@ -28,10 +30,11 @@ const c = langOf(Astro.currentLocale) === 'en' ? en : pt;
   </div>
 </div>
 
-<div class="scores">
+<div class="scores" data-live>
   {c.scores.map((s) => (
-    <div class={s.danger ? 'score danger' : 'score'}><div class="lbl">{s.lbl}</div><div class="val">{s.val}</div><div class="bars">{s.bars}</div><div class="note">{s.note}</div></div>
+    <div class={s.danger ? 'score danger' : 'score'}><div class="lbl">{s.lbl}</div><div class="val">{s.val}</div><div class="bars" data-type>{s.bars}</div><div class="note" data-progress={s.danger ? '' : undefined}>{s.note}</div></div>
   ))}
+</div>
 </div>
 
 <div class="folha-tag">{c.analystTag}</div>
@@ -41,5 +44,11 @@ const c = langOf(Astro.currentLocale) === 'en' ? en : pt;
 
 <script>
   import { fillEasterEggs } from '../features/dossie/fill-easter-eggs';
-  fillEasterEggs();
+  import { initLiveFile } from '../features/motion/live-file';
+  const file = document.querySelector<HTMLElement>('[data-live-file]');
+  void fillEasterEggs().then(() => file && initLiveFile(file));
 </script>
+
+<style>
+  .origem { margin: 12px 0 0; font-size: 13px; color: var(--cinza-morto); }
+</style>

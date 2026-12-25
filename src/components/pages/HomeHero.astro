@@ -1,0 +1,41 @@
+---
+// Primeira tela: que livro é este, de quem é e como ser avisado. Onda 2.
+import LivingCover from '../dossie/LivingCover.astro';
+import CtaStamps from '../dossie/CtaStamps.astro';
+import { home as pt } from '../../i18n/content/home.pt';
+import { home as en } from '../../i18n/content/home.en';
+import { t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = lang === 'en' ? en : pt;
+const d = t(lang);
+---
+<section class="hero">
+  <div class="hero-capa"><LivingCover lang={lang} eager /></div>
+  <div class="hero-tit">
+    <h1>{d.siteTitle}</h1>
+    <p class="autor">{c.byline}</p>
+  </div>
+  <div class="hero-txt">
+    <p class="sub">{c.pitch}</p>
+    <CtaStamps />
+  </div>
+</section>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 340px) 1fr; grid-template-rows: auto 1fr; gap: 0 46px; padding: 34px 0 12px; }
+  .hero-capa { grid-row: 1 / 3; }
+  .hero-tit { align-self: end; padding-top: 18px; }
+  h1 { font-family: var(--font-stencil); font-size: clamp(34px, 5.6vw, 62px); line-height: .98; margin: 0; color: var(--osso); text-shadow: 2px 2px 0 rgba(0,0,0,.6); text-wrap: balance; }
+  .autor { font-family: var(--font-display); letter-spacing: .1em; text-transform: uppercase; font-size: 15px; color: var(--aco2); margin: 16px 0 0; }
+  .sub { font-family: var(--font-corpo); font-size: clamp(17px, 2vw, 21px); line-height: 1.55; margin: 22px 0 28px; max-width: 520px; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 40% 1fr; grid-template-rows: auto auto; gap: 0 18px; padding-top: 20px; }
+    .hero-capa { grid-row: 1; }
+    .hero-tit { align-self: center; padding: 0; }
+    h1 { font-size: clamp(23px, 7.4vw, 40px); }
+    .autor { font-size: 12px; letter-spacing: .06em; margin-top: 10px; }
+    .hero-txt { grid-column: 1 / 3; }
+    .sub { margin: 18px 0 20px; }
+  }
+</style>

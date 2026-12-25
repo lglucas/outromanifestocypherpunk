@@ -9,5 +9,5 @@ export interface Testimonial {
 }
 
 // Depoimentos de leitores entram aqui ao longo da semana.
-// Enquanto vazio, o componente mostra um placeholder "chegando".
+// Enquanto vazio, a seção não aparece.
 export const testimonials: Testimonial[] = [];

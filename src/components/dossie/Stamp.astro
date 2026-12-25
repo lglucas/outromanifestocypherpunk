@@ -10,4 +10,4 @@ const cls = [
   rot && `r${rot}`,
 ].filter(Boolean).join(' ');
 ---
-<span class={cls}><slot /></span>
+<span class={cls} data-fx style={rot && `--d:${(rot - 1) * 0.13}s`}><slot /></span>

@@ -16,8 +16,8 @@ export const privacy: PrivacyContent = {
       items: [
         '<strong>Your email and name</strong>, if you give them in the terminal or the notification form. Stored in our <strong>Listmonk</strong> (our own server), with your explicit consent, its date and the language you signed up in (pt/en). In the terminal, you can get in without giving anything.',
         '<strong>Anonymous traffic stats</strong>, via <strong>self-hosted Umami</strong> (on our server) — no cookies, nothing that identifies you, no raw IP or User-Agent kept. Aggregate numbers only (page views, country, referrer).',
-        '<strong>What the "hacker" shows you in the terminal</strong> (IP, device, etc.) <strong>is not stored on the server</strong> — it lives only in your browser session and disappears when you close the tab. The demonstration is the point; the collection isn’t.',
-        '<strong>Two functional cookies</strong>, no tracking: <code>livro_entered</code> (remembers you already went through the terminal) and <code>lang</code> (remembers the language you picked in the switcher). Your browser’s language is read only to choose the PT or EN version of the page — it isn’t stored.',
+        '<strong>What the terminal and the dossier record show you</strong> (IP, approximate city, carrier, device) <strong>is not stored on the server</strong>: it comes from your connection and your browser on the spot, is shown only to you and disappears when you close the tab. The record fills itself in even if you told the terminal nothing. The demonstration is the point; the collection isn’t.',
+        '<strong>Two functional cookies</strong>, no tracking: <code>livro_entered</code> (remembers you already went through the terminal) and <code>lang</code> (remembers the language you picked in the switcher). If you use the "freeze surveillance" button, that choice is kept only in your browser (<code>livro_frozen</code>). Your browser’s language is read only to choose the PT or EN version of the page — it isn’t stored.',
       ],
     },
     {

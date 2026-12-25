@@ -24,7 +24,7 @@ export const book: BookContent = {
     ['CLOSE', 'Conclusion · back to the beginning'],
     ['CLOSE', 'Manifesto · one more cypherpunk manifesto'],
   ],
-  interceptTag: 'Intercepts · scroll to declassify',
+  interceptTag: 'Intercepts',
   excerpts: [
     {
       tilt: 1, freq: '1.404 MHz', cap: 'CHAPTER 1',

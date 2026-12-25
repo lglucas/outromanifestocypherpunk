@@ -10,7 +10,8 @@
     "astro": "astro",
     "test": "vitest run",
     "test:watch": "vitest",
-    "og": "node scripts/gen-og.mjs"
+    "og": "node scripts/gen-og.mjs",
+    "cover": "node scripts/gen-cover.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",

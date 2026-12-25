@@ -2,6 +2,7 @@
 // Home do dossiê (ARQUIVO Nº 0001), compartilhada por `/` e `/en`. Sprint D3.
 import DossieFrame from '../../layouts/DossieFrame.astro';
 import Terminal from '../Terminal.astro';
+import HomeHero from './HomeHero.astro';
 import SubjectCard from '../SubjectCard.astro';
 import Stamp from '../dossie/Stamp.astro';
 import Testimonials from '../dossie/Testimonials.astro';
@@ -16,15 +17,15 @@ const { showTerminal } = Astro.locals;
 ---
 <DossieFrame lang={lang} routeKey="home" title={c.title} description={c.description} jsonLd={c.jsonLd}>
   {showTerminal && <Terminal lang={lang} slot="overlay" />}
-  <h1 class="arquivo-no">{c.h1}<span class="you" data-egg="nome">{c.you}</span></h1>
-  <p class="docsub">{c.docsub}</p>
+  <HomeHero lang={lang} />
 
-  <div class="folha-tag">{c.subjectTag}</div>
-  <SubjectCard />
-
-  <p class="tese-home">{c.thesisA}<span style="color:var(--brasa2)">{c.thesisB}</span></p>
+  <p class="tese-home" data-fx>{c.thesisA}<span class="risco">{c.thesisStruck}</span>. <span class="virou">{c.thesisB}</span></p>
 
   <p class="slogan-unico">{c.sloganA}<span>{c.sloganB}</span></p>
+
+  <div class="folha-tag">{c.subjectTag}</div>
+  <h2 class="arquivo-no">{c.h1}<span class="you">{c.you}</span></h2>
+  <SubjectCard />
 
   <div class="stamp-row">
     <Stamp big rot={1}>DON'T TRUST, VERIFY</Stamp>
@@ -42,7 +43,7 @@ const { showTerminal } = Astro.locals;
 
 <style>
   .tese-home { font-family: var(--font-display); font-size: clamp(24px, 4.5vw, 44px);
-    line-height: 1.1; margin: 32px 0 8px; text-transform: uppercase; letter-spacing: .01em; color: var(--osso); }
+    line-height: 1.1; margin: 34px 0 18px; text-transform: uppercase; letter-spacing: .01em; color: var(--osso); }
   .slogan-unico { font-family: var(--font-corpo); font-size: clamp(15px, 2.2vw, 19px);
     line-height: 1.6; color: var(--osso); border-left: 3px solid var(--brasa); padding-left: 16px;
     margin: 0 0 10px; max-width: 680px; }

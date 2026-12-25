@@ -34,6 +34,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   const ip = h.get('cf-connecting-ip') ?? h.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null;
   context.locals.visitor = { ip, geo: await geoLookup(ip) };
+  context.locals.isCrawler = isCrawler;
   context.locals.showTerminal = shouldShowTerminal({
     path,
     hasPassed: context.cookies.get(GATE_COOKIE)?.value === '1',

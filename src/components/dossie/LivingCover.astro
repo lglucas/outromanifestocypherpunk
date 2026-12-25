@@ -1,0 +1,52 @@
+---
+// Capa do livro em duas metades: o azul que vigia e a brasa que resiste. Rasga ao abrir e ao passar o cursor. Onda 2.
+// A imagem inteira está sempre por baixo: sem script ou congelada, é só a capa.
+import { t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang; width?: number; eager?: boolean }
+const { lang, width = 340, eager = false } = Astro.props;
+const src = (w: number) => `/capa/capa-2027-${lang}-${w}.webp`;
+const img = { src: src(480), srcset: `${src(480)} 480w, ${src(800)} 800w`, sizes: `(max-width: 760px) 40vw, ${width}px`, width: 480, height: 767, decoding: 'async' as const };
+---
+<div class="capa-viva" data-cover style={`max-width:${width}px`}>
+  <span class="brasa" aria-hidden="true"></span>
+  <img class="inteira" {...img} alt={t(lang).coverAlt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+  <img class="metade esq" {...img} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} />
+  <img class="metade dir" {...img} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} />
+</div>
+
+<script>
+  import { isFrozen } from '../../features/motion/freeze';
+  // Leve profundidade ao mover o cursor (só com mouse).
+  document.querySelectorAll<HTMLElement>('[data-cover]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || isFrozen()) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 9}deg`);
+      el.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 7}deg`);
+    });
+    el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
+  });
+</script>
+
+<style>
+  .capa-viva { position: relative; width: 100%; aspect-ratio: 480 / 767; margin: 0 auto;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+  .capa-viva img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; border-radius: 3px; }
+  .inteira { box-shadow: 0 18px 40px rgba(0,0,0,.65), 0 0 0 1px rgba(127,160,182,.18); transition: opacity .2s; }
+  .brasa { position: absolute; inset: 3% 40%; background: radial-gradient(ellipse, #ffb066, var(--brasa2) 35%, transparent 72%); filter: blur(10px); }
+  .metade { transition: transform .45s cubic-bezier(.2,.9,.3,1); }
+  .esq { clip-path: polygon(0 0, 47% 0, 50% 7%, 46% 15%, 50% 23%, 47% 33%, 51% 38%, 49% 46%, 50% 56%, 47% 66%, 51% 76%, 48% 88%, 50% 100%, 0 100%); }
+  .dir { clip-path: polygon(100% 0, 47% 0, 50% 7%, 46% 15%, 50% 23%, 47% 33%, 51% 38%, 49% 46%, 50% 56%, 47% 66%, 51% 76%, 48% 88%, 50% 100%, 100% 100%); }
+  :global(html.motion) .inteira { animation: capa-surge .6s both; }
+  :global(html.motion) .esq { animation: rasgo-esq .6s cubic-bezier(.2,.9,.3,1) backwards; }
+  :global(html.motion) .dir { animation: rasgo-dir .6s cubic-bezier(.2,.9,.3,1) backwards; }
+  :global(html.term-open) .capa-viva * { animation-play-state: paused !important; }
+  @keyframes capa-surge { 0%, 92% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes rasgo-esq { from { transform: translateX(-16%) rotate(-5deg); opacity: 0; } 35% { opacity: 1; } }
+  @keyframes rasgo-dir { from { transform: translateX(16%) rotate(5deg); opacity: 0; } 35% { opacity: 1; } }
+  @media (hover: hover) {
+    :global(html.motion) .capa-viva:hover .inteira { animation: none; opacity: 0; }
+    :global(html.motion) .capa-viva:hover .esq { transform: translateX(-3%) rotate(-1.2deg); }
+    :global(html.motion) .capa-viva:hover .dir { transform: translateX(3%) rotate(1.2deg); }
+  }
+</style>

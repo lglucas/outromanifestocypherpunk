@@ -21,7 +21,7 @@ export const book = {
     ['FECHO', 'Conclusão · voltando ao início'],
     ['FECHO', 'Manifesto · mais um manifesto cypherpunk'],
   ] as [string, string][],
-  interceptTag: 'Interceptações · role para desclassificar',
+  interceptTag: 'Interceptações',
   excerpts: [
     {
       tilt: 1, freq: '1.404 MHz', cap: 'CAPÍTULO 1',

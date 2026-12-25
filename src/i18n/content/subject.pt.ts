@@ -9,6 +9,7 @@ export const subject = {
   ip: 'ENDEREÇO IP',
   prediction: 'PREDIÇÃO COMPORTAMENTAL',
   predictionValue: 'CUMPRIRÁ OS TERMOS SEM LER',
+  source: 'Isto veio sozinho do seu navegador e da sua conexão. Não fica gravado aqui.',
   mugCap: 'captura automática · sem consentimento',
   scores: [
     { lbl: 'Índice de comportamento', val: '7/10', bars: '████████░░', note: 'tendência: recusa precoce', danger: false },
