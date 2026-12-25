@@ -1,14 +1,16 @@
 ---
 // CTAs: aviso de lançamento e Amazon. Quando AMAZON_URL existir, comprar vira o botão principal. Onda 2.
-import { AMAZON_URL } from '../../config/links';
+import { AMAZON_URL, isLaunched } from '../../config/links';
 import { pathFor } from '../../i18n/routes';
 import { t, langOf } from '../../i18n/ui';
 const lang = langOf(Astro.currentLocale);
 const d = t(lang);
 const buy = AMAZON_URL[lang];
+const launched = isLaunched();
 ---
 <div class="cta-stamps">
-  {buy && <a class="cta-main" href={buy} target="_blank" rel="noopener">{d.ctaAmazon}</a>}
+  {buy && <a class="cta-main" href={buy} target="_blank" rel="noopener">{launched ? d.ctaAmazon : d.ctaPreorder}</a>}
+  {buy && !launched && <span class="cta-when">{d.ctaPreorderWhen}</span>}
   <a class={buy ? 'cta-alt' : 'cta-main'} href={pathFor('download', lang)}>{d.ctaNotify}</a>
   {!buy && <span class="cta-when">{d.ctaAmazonSoon}</span>}
 </div>
