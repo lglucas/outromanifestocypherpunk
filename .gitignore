@@ -17,3 +17,4 @@ scripts/fonts/
 # Cofre: arquivos do livro nunca entram no repositório
 cofre/
 *.epub
+*.pdf

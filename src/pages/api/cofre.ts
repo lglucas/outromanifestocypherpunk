@@ -4,7 +4,7 @@ import { randomBytes } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { APIRoute } from 'astro';
-import { VAULT_FILES, createLimiter, makeTicket, openedBy, readTicket, type VaultFile } from '../../features/vault/vault';
+import { VAULT_FILES, createLimiter, filesFor, makeTicket, openedBy, readTicket, type VaultFile } from '../../features/vault/vault';
 
 export const prerender = false;
 const KEY = randomBytes(32);
@@ -23,7 +23,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   if (!first) { limiter.miss(from); return json({ error: 'code' }, 401); }
   limiter.clear(from);
   const files = [];
-  for (const id of (Object.keys(VAULT_FILES) as VaultFile[]).sort((a, b) => Number(b === first) - Number(a === first))) {
+  for (const id of filesFor(first)) {
     const info = await stat(fileOf(id)).catch(() => null);
     if (info) files.push({ id, bytes: info.size, url: `/api/cofre?t=${makeTicket(id, Date.now() + TICKET_MS, KEY)}` });
   }
@@ -34,6 +34,6 @@ export const GET: APIRoute = async ({ url }) => {
   const id = readTicket(url.searchParams.get('t'), KEY);
   const data = id && (await readFile(fileOf(id)).catch(() => null));
   if (!id || !data) return new Response(null, { status: 404, headers: HEAD });
-  return new Response(new Uint8Array(data), { headers: { ...HEAD, 'Content-Type': 'application/epub+zip',
+  return new Response(new Uint8Array(data), { headers: { ...HEAD, 'Content-Type': VAULT_FILES[id].type,
     'Content-Length': String(data.length), 'Content-Disposition': `attachment; filename="${VAULT_FILES[id].name}"` } });
 };

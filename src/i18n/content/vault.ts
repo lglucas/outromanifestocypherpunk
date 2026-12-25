@@ -9,8 +9,8 @@ const pt = {
   err: { code: 'Não é essa. A porta continua onde está.', wait: 'Tentativas demais. Volte em dez minutos.', empty: 'O cofre está vazio agora. Avise quem te mandou.', net: 'Sem conexão com o cofre. Tente de novo.' },
   openTitle: 'Aberto',
   openLead: 'Se você chegou aqui, alguém confiou em você. O livro inteiro, sem cadastro e sem ninguém no meio.',
-  files: { pt: 'Baixar em português', en: 'Baixar em inglês' },
-  how: 'O arquivo é um EPUB. No iPhone, abra com o app Livros. No Android, com o Play Livros. No Kindle, envie pelo Send to Kindle. Os links valem por dez minutos.',
+  files: { 'pt-pdf': 'Português · PDF', 'pt-epub': 'Português · EPUB', 'en-pdf': 'Inglês · PDF', 'en-epub': 'Inglês · EPUB' },
+  how: 'O PDF abre em qualquer aparelho. O EPUB ajusta a letra ao tamanho da tela: no iPhone, abra com o app Livros; no Android, com o Play Livros; no Kindle, envie pelo Send to Kindle. Os links valem por dez minutos.',
 };
 const en: typeof pt = {
   ghost: [['there is ', false], ['nowhere', true], [' to run', false]],
@@ -21,7 +21,7 @@ const en: typeof pt = {
   err: { code: 'Not that one. The door stays where it is.', wait: 'Too many tries. Come back in ten minutes.', empty: 'The vault is empty right now. Tell whoever sent you.', net: 'No connection to the vault. Try again.' },
   openTitle: 'Open',
   openLead: 'If you got here, someone trusted you. The whole book, no sign-up, no one in between.',
-  files: { pt: 'Download in Portuguese', en: 'Download in English' },
-  how: 'The file is an EPUB. On iPhone, open it with Books. On Android, with Play Books. On Kindle, use Send to Kindle. The links last ten minutes.',
+  files: { 'pt-pdf': 'Portuguese · PDF', 'pt-epub': 'Portuguese · EPUB', 'en-pdf': 'English · PDF', 'en-epub': 'English · EPUB' },
+  how: 'The PDF opens on any device. The EPUB fits the text to your screen: on iPhone, open it with Books; on Android, with Play Books; on Kindle, use Send to Kindle. The links last ten minutes.',
 };
 export const vault: Record<Lang, typeof pt> = { pt, en };
