@@ -63,7 +63,7 @@ const c = vault[lang];
   input:focus-visible, .cofre button:focus-visible, .arquivos :global(a:focus-visible) { outline: 2px solid var(--brasa2); outline-offset: 2px; }
   .linha button, .arquivos :global(a) { min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 4px; cursor: pointer;
     background: var(--brasa2); color: var(--vazio); font-family: var(--font-display); font-weight: 700; font-size: 16px; text-decoration: none; }
-  .arquivos { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; }
+  .arquivos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0 0 18px; }
   .aviso { min-height: 1.6em; margin: 12px 0 0; color: var(--alarme-texto); }
   .como { font-size: 13.5px; color: var(--aco2); }
   .fecha { all: unset; cursor: pointer; padding: 10px 0 0; font-size: 14px; color: var(--aco2); text-decoration: underline; text-underline-offset: 3px; }

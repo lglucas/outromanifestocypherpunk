@@ -2,10 +2,17 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
 export const VAULT_FILES = {
-  pt: { path: 'pt.epub', name: 'O Outro Manifesto Cypherpunk.epub' },
-  en: { path: 'en.epub', name: 'The Other Cypherpunk Manifesto.epub' },
+  'pt-pdf': { lang: 'pt', path: 'pt.pdf', name: 'O Outro Manifesto Cypherpunk.pdf', type: 'application/pdf' },
+  'pt-epub': { lang: 'pt', path: 'pt.epub', name: 'O Outro Manifesto Cypherpunk.epub', type: 'application/epub+zip' },
+  'en-pdf': { lang: 'en', path: 'en.pdf', name: 'The Other Cypherpunk Manifesto.pdf', type: 'application/pdf' },
+  'en-epub': { lang: 'en', path: 'en.epub', name: 'The Other Cypherpunk Manifesto.epub', type: 'application/epub+zip' },
 } as const;
 export type VaultFile = keyof typeof VAULT_FILES;
+export type VaultLang = (typeof VAULT_FILES)[VaultFile]['lang'];
+
+/** Os arquivos do idioma da senha vêm primeiro; dentro de cada idioma, PDF antes do EPUB. */
+export const filesFor = (first: VaultLang): VaultFile[] => (Object.keys(VAULT_FILES) as VaultFile[])
+  .sort((a, b) => Number(VAULT_FILES[b].lang === first) - Number(VAULT_FILES[a].lang === first));
 
 /** Acento, maiúscula, espaço e pontuação não importam: a senha costuma ser ditada ou digitada no celular. */
 export function normalizeCode(raw: unknown): string {
@@ -21,7 +28,7 @@ export function codeMatches(given: unknown, secret: string | undefined): boolean
 }
 
 /** Uma senha por idioma. Qualquer uma abre os dois livros; devolve o idioma dela, para o livro certo vir primeiro. */
-export function openedBy(given: unknown, secrets: Record<VaultFile, string | undefined>): VaultFile | null {
+export function openedBy(given: unknown, secrets: Record<VaultLang, string | undefined>): VaultLang | null {
   const pt = codeMatches(given, secrets.pt), en = codeMatches(given, secrets.en);
   return pt ? 'pt' : en ? 'en' : null;
 }

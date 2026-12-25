@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { codeMatches, createLimiter, makeTicket, normalizeCode, openedBy, readTicket } from './vault';
+import { codeMatches, createLimiter, filesFor, makeTicket, normalizeCode, openedBy, readTicket } from './vault';
 
 describe('cofre', () => {
   it('aceita a senha com acento, maiúscula, espaço, apóstrofo ou tudo junto', () => {
@@ -18,6 +18,10 @@ describe('cofre', () => {
     expect(openedBy('outra coisa', both)).toBeNull();
     for (const g of ['', undefined, 'front door key']) expect(openedBy(g, { pt: 'porta-de-casa', en: undefined })).toBeNull();
   });
+  it('oferece PDF e EPUB, com o idioma da senha primeiro', () => {
+    expect(filesFor('pt')).toEqual(['pt-pdf', 'pt-epub', 'en-pdf', 'en-epub']);
+    expect(filesFor('en')).toEqual(['en-pdf', 'en-epub', 'pt-pdf', 'pt-epub']);
+  });
   it('bloqueia depois de seis erros, só aquela origem, e libera com o tempo', () => {
     let t = 0;
     const l = createLimiter({ max: 6, windowMs: 100, now: () => t });
@@ -28,10 +32,10 @@ describe('cofre', () => {
     expect(l.blocked('a')).toBe(false);
   });
   it('bilhete vale até a hora marcada e não aceita troca de arquivo nem de assinatura', () => {
-    const key = Buffer.from('k'.repeat(32)), t = makeTicket('pt', 1000, key);
-    expect(readTicket(t, key, 999)).toBe('pt');
+    const key = Buffer.from('k'.repeat(32)), t = makeTicket('pt-pdf', 1000, key);
+    expect(readTicket(t, key, 999)).toBe('pt-pdf');
     expect(readTicket(t, key, 1000)).toBeNull();
-    expect(readTicket(t.replace('pt', 'en'), key, 999)).toBeNull();
+    expect(readTicket(t.replace('pt-pdf', 'en-pdf'), key, 999)).toBeNull();
     expect(readTicket(t, Buffer.from('x'.repeat(32)), 999)).toBeNull();
     for (const bad of [null, '', 'pt', '../x.9999.a', `${t}.y`, 'toString.9999.a']) expect(readTicket(bad, key, 999)).toBeNull();
   });

@@ -10,7 +10,7 @@ services:
     env_file: .env
     environment:
       TZ: America/Sao_Paulo
-    # Arquivos do cofre (pt.epub, en.epub): so no servidor, so leitura.
+    # Arquivos do cofre (pt e en, em .pdf e .epub): so no servidor, so leitura.
     volumes: ["./cofre:/app/cofre:ro"]
     mem_limit: 512m
     healthcheck:
