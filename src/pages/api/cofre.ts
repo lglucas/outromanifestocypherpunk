@@ -4,12 +4,15 @@ import { randomBytes } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { APIRoute } from 'astro';
+import { createDownloadCounter } from '../../features/vault/download-counter';
 import { VAULT_FILES, createLimiter, filesFor, makeTicket, openedBy, readTicket, type VaultFile } from '../../features/vault/vault';
 
 export const prerender = false;
 const KEY = randomBytes(32);
 const limiter = createLimiter();
 const TICKET_MS = 600_000;
+// Pasta montada no servidor: sobrevive a versão nova. Sem ela, o download funciona e só a conta falha.
+const count = createDownloadCounter({ dir: process.env.CONTAGEM_DIR ?? '/app/contagem', ticketMs: TICKET_MS });
 const fileOf = (f: VaultFile) => join(process.env.COFRE_DIR ?? '/app/cofre', VAULT_FILES[f].path);
 const HEAD = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 const json = (body: unknown, status: number) =>
@@ -30,10 +33,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
   return files.length ? json({ files }, 200) : json({ error: 'empty' }, 503);
 };
 
-export const GET: APIRoute = async ({ url }) => {
-  const id = readTicket(url.searchParams.get('t'), KEY);
+export const GET: APIRoute = async ({ request, url }) => {
+  const ticket = url.searchParams.get('t');
+  const id = readTicket(ticket, KEY);
   const data = id && (await readFile(fileOf(id)).catch(() => null));
   if (!id || !data) return new Response(null, { status: 404, headers: HEAD });
+  // "Não me rastreie" vale aqui também, como a /privacidade promete.
+  if (ticket && request.method === 'GET' && request.headers.get('dnt') !== '1') void count(id, ticket);
   return new Response(new Uint8Array(data), { headers: { ...HEAD, 'Content-Type': VAULT_FILES[id].type,
     'Content-Length': String(data.length), 'Content-Disposition': `attachment; filename="${VAULT_FILES[id].name}"` } });
 };

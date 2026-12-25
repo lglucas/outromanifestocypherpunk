@@ -13,7 +13,8 @@ export const privacy = {
       h: 'O que coletamos',
       items: [
         '<strong>Teu e-mail e nome</strong>, se você os der no terminal ou no formulário de aviso. Guardados no nosso <strong>Listmonk</strong> (servidor próprio), com o teu consentimento explícito, a data dele e o idioma em que você se cadastrou (pt/en). No terminal, dá para entrar sem informar nada.',
-        '<strong>Estatísticas de acesso anônimas</strong>, via <strong>Umami self-hosted</strong> (no nosso servidor) — sem cookies, sem te identificar, sem guardar teu IP nem teu User-Agent crus. Só números agregados (páginas vistas, país, referência).',
+        '<strong>Estatísticas de acesso anônimas</strong>, via <strong>Umami self-hosted</strong> (no nosso servidor) — sem cookies, sem te identificar, sem guardar teu IP nem teu User-Agent crus. Só números agregados (páginas vistas, país, referência e quais links e botões são clicados, nunca o que você digita).',
+        '<strong>Downloads:</strong> quando um arquivo é baixado daqui, o servidor soma um na conta daquele dia. Fica gravado só isto: o dia, o arquivo e o total. Nada sobre quem baixou.',
         '<strong>O que o terminal e a ficha do dossiê te mostram</strong> (IP, cidade aproximada, operadora, dispositivo) <strong>não é gravado no servidor</strong>: sai da tua conexão e do teu navegador na hora, aparece só para você e some quando você fecha a aba. A ficha se preenche mesmo que você não tenha dito nada no terminal. A demonstração é o ponto; a coleta não.',
         '<strong>Palavra-passe errada:</strong> se você errar uma palavra-passe neste site, o servidor segura teu IP só na memória, por dez minutos, para barrar quem tenta adivinhar. Depois apaga.',
         '<strong>As ruas da "captura automática"</strong> são câmeras oficiais de Londres, com vídeo gravado há minutos. Quem busca o vídeo é o nosso servidor: teu IP não chega a eles. A marcação verde roda só no teu navegador, segue movimento e não identifica ninguém. Os rostos foram criados por IA. A tua câmera nunca é pedida.',
@@ -24,7 +25,7 @@ export const privacy = {
       h: 'Por quê',
       items: [
         'E-mail: te avisar do lançamento do livro na Amazon e da liberação gratuita (PDF/EPUB, CC BY-SA 4.0) em 22/05/2028.',
-        'Estatísticas: entender quantas pessoas chegam e por onde — nada além disso.',
+        'Estatísticas: entender quantas pessoas chegam, por onde, e o que é clicado e baixado — nada além disso.',
       ],
     },
     {
@@ -38,7 +39,7 @@ export const privacy = {
   ],
   dntH: '"Não me rastreie"',
   dntHtml:
-    'Se o teu navegador manda o sinal <em>Do Not Track</em>, o nosso analytics <strong>respeita</strong> e não te conta. Aqui ele funciona. O livro é justamente sobre por que essa caixinha quase nunca te protege em todo o resto da internet.',
+    'Se o teu navegador manda o sinal <em>Do Not Track</em>, o nosso analytics <strong>respeita</strong> e não te conta: nem visita, nem clique, nem download. Aqui ele funciona. O livro é justamente sobre por que essa caixinha quase nunca te protege em todo o resto da internet.',
   foot: 'Licença do livro: © todos os direitos reservados; CC BY-SA 4.0 a partir de 22/05/2028. Última atualização: dezembro/2026.',
   hintA: "don't trust, ",
   hintB: 'verify',

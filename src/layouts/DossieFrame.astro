@@ -108,6 +108,8 @@ const visitor = Astro.locals.isCrawler ? undefined : JSON.stringify(Astro.locals
       import { initRedaction } from '../features/dossie/redaction';
       import { initAmbient } from '../features/motion/ambient';
       import { fillEasterEggs } from '../features/dossie/fill-easter-eggs';
+      import { initClicks } from '../features/clicks';
+      initClicks();
       initRedaction();
       initAmbient();
       fillEasterEggs();
