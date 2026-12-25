@@ -1,18 +1,45 @@
 ---
-// Card de transcrição (torto + fita + pin + tarja revelável). Port de 03-dossie.html. D3: i18n.
+// Card de transcrição (torto + fita + pin + tarja revelável). O rádio do cabeçalho pode ser girado.
 import { t, langOf } from '../../i18n/ui';
 interface Props { tilt?: 1 | 2 | 3; freq: string; cap: string; auto?: boolean }
 const { tilt = 1, freq, cap, auto = false } = Astro.props;
-const d = t(langOf(Astro.currentLocale));
+const lang = langOf(Astro.currentLocale);
+const d = t(lang);
+const n = freq.split(' ')[0];
+const words = lang === 'en' ? { weak: 'weak signal', near: 'signal close', locked: 'signal locked' } : { weak: 'sinal fraco', near: 'sinal próximo', locked: 'sinal travado' };
+const dial = lang === 'en' ? 'tune' : 'girar o dial';
 ---
-<div class={`transcript tilt${tilt}`} data-auto={auto ? '' : undefined}>
+<div class={`transcript tilt${tilt}`} data-auto={auto ? '' : undefined} data-tuner data-fx data-lit>
   <span class="tape tl"></span><span class="pin tlp"></span>
   <span class="tape tr"></span><span class="pin brp"></span>
-  <div class="meta"><span class="freq">FREQ {freq}</span><span>{cap}</span></div>
+  <div class="meta">
+    <button type="button" class="freq" data-tune data-home={n} aria-expanded="false" title={dial}>FREQ <span data-freq>{n}</span> MHz <canvas data-wave width="150" height="34" aria-hidden="true"></canvas></button>
+    <span>{cap}</span>
+  </div>
+  <div class="dial" data-dial data-words={JSON.stringify(words)} hidden>
+    <input type="range" min="0.5" max="2.2" step="0.001" value={n} aria-label={dial} />
+    <span data-dial-say role="status">{words.weak}</span>
+  </div>
   <div class="redact-block">
     <span class="declass-tag">{d.declassified}</span>
     <span class="declass-cta" aria-hidden="true">{d.tapToReveal}</span>
     <blockquote><slot /></blockquote>
   </div>
-  <button class="reveal-btn" data-reveal type="button">{d.reveal}</button>
+  <button class="reveal-btn" data-reveal type="button" aria-label={`${d.reveal} · ${cap}`} aria-pressed="false">{d.reveal}</button>
 </div>
+
+<script>
+  import { initTuner } from '../../features/dossie/tuner';
+  document.querySelectorAll<HTMLElement>('[data-tuner]').forEach(initTuner);
+</script>
+
+<style>
+  .meta { align-items: center; margin-top: 8px; }
+  .freq { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; cursor: pointer; color: var(--alarme-texto); font-variant-numeric: tabular-nums; }
+  .freq:hover { color: var(--brasa2); }
+  .freq:focus-visible { outline: 2px solid var(--brasa2); outline-offset: 3px; }
+  canvas { width: 75px; height: 17px; }
+  .dial { display: grid; gap: 4px; margin: 0 0 16px; font-family: var(--font-mono); font-size: 13px; color: var(--aco2); }
+  .dial[hidden] { display: none; }
+  input { width: 100%; height: 34px; accent-color: var(--brasa2); touch-action: pan-y; cursor: ew-resize; }
+</style>

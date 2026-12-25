@@ -1,0 +1,87 @@
+---
+// Vitrine das relíquias: contador no rodapé, lista com pistas e o cartão que aparece quando alguém acha uma.
+import { relics } from '../../i18n/content/relics';
+import { RELIC_IDS } from '../../features/relics/store';
+import { pathFor, type Lang, type RouteKey } from '../../i18n/routes';
+import { t } from '../../i18n/ui';
+interface Props { lang: Lang; routeKey: RouteKey }
+const { lang, routeKey } = Astro.props;
+const c = relics[lang];
+const tabs = t(lang).tabs;
+const N = RELIC_IDS.length;
+---
+<button type="button" class="conta" data-relics-open aria-haspopup="dialog">
+  <span class="marcas" aria-hidden="true">{RELIC_IDS.map((id) => <i data-mark={id} />)}</span>
+  {c.open} <b data-relics-count>0/{N}</b>
+</button>
+
+<dialog class="vitrine" data-relics-box data-items={JSON.stringify(Object.fromEntries(Object.entries(c.items).map(([k, r]) => [k, { name: r.name, text: r.text }])))} aria-labelledby="vitrine-t">
+  <h2 id="vitrine-t">{c.title} <span data-relics-count>0/{N}</span></h2>
+  <div class="todas" data-relics-all hidden><h3>{c.all}</h3><p>{c.allLead}</p></div>
+  <p>{c.lead}</p>
+  <ol>
+    {RELIC_IDS.map((id) => {
+      const r = c.items[id];
+      const tab = tabs[r.page as keyof typeof tabs];
+      return (
+        <li data-relic={id}>
+          <b data-relic-name>{c.missing}</b>
+          {r.page === routeKey ? <em>{c.here}</em> : <a href={pathFor(r.page, lang)}>{tab[1].toLowerCase()}</a>}
+          <span data-relic-text>{r.hint}</span>
+        </li>
+      );
+    })}
+  </ol>
+  <button type="button" class="fecha" data-relics-close>{c.close}</button>
+</dialog>
+
+<aside class="achado" data-relic-card role="status" hidden>
+  <div class="ficha" aria-hidden="true"><i></i></div>
+  <div><small>{c.found} <span data-relics-count></span></small><b data-card-name></b><p data-card-text></p>
+    <button type="button" data-card-close>{c.close}</button></div>
+</aside>
+
+<script>
+  import { initRelics } from '../../features/relics/showcase';
+  initRelics();
+</script>
+
+<style>
+  .conta { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 18px 12px 0 0; padding: 0 14px; cursor: pointer; border: 1px solid var(--aco); border-radius: 4px;
+    font-family: var(--font-mono); font-size: 12px; color: var(--aco2); vertical-align: top; }
+  .conta:hover, .conta:focus-visible { color: var(--brasa2); border-color: var(--brasa2); }
+  .conta:focus-visible { outline: 2px solid var(--brasa2); outline-offset: 2px; }
+  .marcas { display: flex; gap: 4px; }
+  .marcas i { width: 7px; height: 7px; rotate: 45deg; border: 1px solid var(--aco2); }
+  .marcas i.on { background: var(--brasa2); border-color: var(--brasa2); box-shadow: 0 0 7px var(--brasa); }
+  .vitrine { margin: auto; width: min(720px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); padding: 28px; border: 2px solid var(--aco); border-radius: 10px; background: #0f1215; color: var(--osso);
+    font-family: var(--font-mono); font-size: 14.5px; line-height: 1.55; overflow: auto; }
+  .vitrine::backdrop { background: rgba(2, 3, 4, .86); }
+  h2, h3 { margin: 0 0 8px; font-family: var(--font-display); color: var(--brasa2); font-size: 26px; }
+  h3 { font-size: 20px; }
+  .vitrine p { margin: 0 0 16px; color: var(--cinza-morto); }
+  ol { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 1px; background: #23282e; border: 1px solid #23282e; border-radius: 6px; overflow: hidden; }
+  li { display: grid; grid-template-columns: 1fr auto; gap: 3px 14px; padding: 12px 14px; background: #12161a; }
+  li b { color: var(--aco2); font-weight: 600; }
+  li.on b { color: var(--brasa2); }
+  li span { grid-column: 1 / 3; color: var(--cinza-morto); }
+  li.on span { color: var(--osso); }
+  li em, li a { font-style: normal; font-size: 13px; color: var(--aco2); }
+  .todas { padding: 16px 18px; margin: 14px 0 16px; border: 1px solid var(--brasa); border-radius: 6px; }
+  .todas p { margin: 0; color: var(--osso); }
+  .fecha, .achado button { all: unset; cursor: pointer; padding: 10px 0; font-size: 14px; color: var(--aco2); text-decoration: underline; text-underline-offset: 3px; }
+  .fecha:focus-visible, .achado button:focus-visible { outline: 2px solid var(--brasa2); }
+  .achado { position: fixed; z-index: 9500; left: 50%; bottom: 22px; translate: -50% 0; width: min(620px, calc(100vw - 24px)); max-height: 70dvh; overflow: auto; box-sizing: border-box; display: grid; grid-template-columns: 74px 1fr; gap: 18px; align-items: center;
+    padding: 18px 20px 10px; border: 2px solid var(--brasa2); border-radius: 10px; background: #14100c; color: var(--osso); box-shadow: 0 18px 60px #000; font-family: var(--font-mono); }
+  .achado[hidden] { display: none; }
+  .achado small { font-size: 12.5px; color: var(--aco2); }
+  .achado b { display: block; font-family: var(--font-display); font-size: 22px; line-height: 1.2; color: var(--brasa2); }
+  .achado p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.6; }
+  .ficha { width: 62px; height: 62px; perspective: 260px; }
+  .ficha i { display: block; width: 44px; height: 44px; margin: 9px; background: linear-gradient(135deg, #ffd9a8, var(--brasa2) 45%, #5a1f08); clip-path: polygon(50% 0, 100% 28%, 100% 72%, 50% 100%, 0 72%, 0 28%); }
+  :global(html.motion) .achado { animation: sobe .55s cubic-bezier(.2,1.2,.4,1); }
+  :global(html.motion) .ficha i { animation: gira 3.2s linear infinite; }
+  @keyframes sobe { from { translate: -50% 130%; } }
+  @keyframes gira { to { transform: rotateY(360deg); } }
+  @media (max-width: 560px) { .achado { grid-template-columns: 1fr; } .ficha { display: none; } .vitrine { padding: 20px 16px; } }
+</style>

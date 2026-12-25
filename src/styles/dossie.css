@@ -52,8 +52,7 @@ header.dochead { padding: 34px 0 20px; border-bottom: 2px solid rgba(122,128,136
 .arquivo-no { font-family: 'Saira Stencil One', sans-serif; font-size: clamp(26px,5vw,46px); line-height: .95; color: var(--osso); text-shadow: 2px 2px 0 rgba(0,0,0,.6); margin: 18px 0 4px; }
 .arquivo-no .you { color: var(--brasa2); }
 .docsub { color: var(--cinza-morto); font-size: 13px; letter-spacing: .04em; max-width: 560px; }
-.cam { width: 74px; height: 60px; flex: none; }
-.cam .led { animation: pulse 1.4s ease-in-out infinite; transform-origin: center; }
+.cam { width: 190px; height: 132px; margin: -22px -6px -34px 0; flex: none; }
 
 /* ============ STAMP ============ */
 .stamp { font-family: 'Saira Stencil One', sans-serif; text-transform: uppercase; letter-spacing: .04em;
@@ -209,7 +208,6 @@ nav.tabs { display: flex; gap: 4px; margin: 30px 0 0; flex-wrap: wrap; border-bo
 /* ============ FOOTER ============ */
 footer.protocol { margin-top: 50px; padding: 28px 0 60px; border-top: 2px solid rgba(122,128,136,.25); color: var(--cinza-morto); font-size: 11px; letter-spacing: .06em; }
 footer .proto-no { font-family: 'Oswald', sans-serif; letter-spacing: .2em; color: var(--aco2); font-size: 12px; }
-footer .ghost { font-family: 'Saira Stencil One', sans-serif; color: var(--alarme-texto); opacity: .35; font-size: clamp(16px,3vw,24px); letter-spacing: .05em; margin: 12px 0; transform: rotate(-1.5deg); display: inline-block; filter: blur(.4px); }
 footer .authorline { margin-top: 14px; color: var(--cinza-morto); }
 footer .authorline a { color: var(--aco2); text-decoration: none; }
 footer .authorline a:hover { color: var(--brasa2); }

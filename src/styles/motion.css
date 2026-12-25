@@ -43,7 +43,7 @@ nav.tabs { margin-top: 16px; }
   .docrow { flex-wrap: nowrap; align-items: center; }
   .agency { font-size: 11px; letter-spacing: .1em; }
   .agency small { letter-spacing: .12em; }
-  .cam { width: 46px; height: 38px; }
+  .cam { width: 104px; height: 76px; margin: -8px -6px -12px 0; }
   nav.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 12px; }
   .tab { padding: 8px 2px 7px; font-size: 10.5px; letter-spacing: .03em; text-align: center; min-width: 0; }
   .tab .num { font-size: 9px; letter-spacing: .06em; }
@@ -52,3 +52,62 @@ nav.tabs { margin-top: 16px; }
 /* respiros e o rótulo "desclassificado" fora do texto */
 .redact-block .declass-tag { top: -15px; right: 0; }
 .stamp-row { margin-bottom: 34px; }
+
+/* ---- segunda demão: luz, entradas e segredos ---- */
+/* a palavra riscada é um botão: cada toque encurta o risco */
+button.risco { all: unset; position: relative; display: inline-block; color: var(--cinza-morto); cursor: pointer; }
+button.risco::after { right: -1%; scale: var(--r, 1) 1; }
+button.risco:is(:hover, :focus-visible)::after { scale: calc(var(--r, 1) * .88) 1; transition-delay: 0s; }
+button.risco:focus-visible { outline: 2px solid var(--brasa2); outline-offset: 4px; }
+button.risco.livre { color: var(--osso); }
+.risco.livre ~ .virou { opacity: .45; }
+
+/* linhas de seção se traçam; fichas e papéis chegam à mesa */
+.folha-tag::after { transform-origin: left; transition: scale .7s cubic-bezier(.2,.8,.2,1); }
+.folha-tag.fx-wait::after { scale: 0 1; }
+.annexB .field { transition: translate .45s cubic-bezier(.2,.9,.3,1), rotate .45s, border-color .2s; }
+.annexB .field.fx-wait { translate: 0 14px; rotate: .7deg; }
+.transcript { transition: translate .5s cubic-bezier(.2,.9,.3,1), rotate .5s, box-shadow .3s; }
+.transcript.fx-wait { translate: 0 16px; rotate: 1.4deg; }
+.tape, .pin { pointer-events: none; transition: rotate .3s; transform-origin: 20% 50%; }
+.transcript .pin { scale: 1; transition: scale .3s cubic-bezier(.3,1.6,.5,1) .25s; }
+.transcript.fx-wait .pin { scale: 1.9; }
+
+/* lanterna: a luz segue o cursor dentro da ficha */
+.field, .score, .fold, .transcript { background-image: radial-gradient(170px circle at var(--mx, 50%) var(--my, 50%), rgba(224,115,31,var(--luz, 0)), transparent), linear-gradient(175deg, rgba(38,45,52,.4), rgba(12,14,17,.5)); }
+.field { border-left: 2px solid #262a2f; transition: border-color .25s; }
+@media (hover: hover) {
+  .field:hover, .score:hover, .fold:hover { --luz: .13; }
+  .transcript:hover { --luz: .08; box-shadow: 9px 12px 0 rgba(0,0,0,.35); }
+  .transcript:hover .tape.tr { rotate: 5deg; }
+  .field:hover { border-left-color: var(--brasa2); }
+  .tab:not([aria-current]):hover { top: -2px; }
+}
+.fold.surge { border-color: var(--brasa2); }
+
+/* sem script não há como abrir: então nada nasce coberto */
+html:not(.motion):not(.frozen) :is(.redact, .redact-block)::after, html:not(.motion):not(.frozen) .declass-cta { display: none; }
+html:not(.motion):not(.frozen) .fold-body { visibility: visible; max-height: none; }
+
+/* a confissão se abre com a rolagem */
+.redact-block[data-scroll]:not(.revealed)::after { clip-path: inset(calc(var(--p, 0) * 100%) 0 0 0); transition: none; border-top: 2px solid var(--brasa2); }
+.redact-block[data-scroll].revealed::after { clip-path: inset(100% 0 0 0); }
+
+/* a etiqueta retarja o texto e deixa só o que incomoda */
+.redact-block .declass-tag { font-size: 12px; letter-spacing: .08em; top: -20px; }
+.redact-block.revealed .declass-tag { opacity: 1; }
+button.declass-tag { all: unset; }
+.redact-block button.declass-tag { position: absolute; top: -32px; right: 0; min-height: 30px; cursor: pointer; pointer-events: auto; color: var(--brasa2); font-family: var(--font-display); font-size: 12px; letter-spacing: .08em; text-decoration: underline dotted; text-underline-offset: 4px; }
+button.declass-tag:focus-visible { outline: 2px solid var(--brasa2); }
+.retarjada p, .retarjada p strong { color: #000; background: #000; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.retarjada p .fica { color: var(--brasa2); }
+
+/* contraste e leitura */
+.hint { opacity: 1; font-size: 13px; letter-spacing: .06em; }
+.m-cross { will-change: transform; }
+
+@media (max-width: 760px) {
+  .evhash { font-size: 11px; }
+  .field .k i { float: none !important; display: block; margin-top: 3px; }
+  .redact-block .declass-tag { font-size: 11px; }
+}

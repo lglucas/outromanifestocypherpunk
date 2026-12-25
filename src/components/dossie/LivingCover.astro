@@ -24,6 +24,7 @@ const img = { src: src(480), srcset: `${src(480)} 480w, ${src(800)} 800w`, sizes
       el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 9}deg`);
       el.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 7}deg`);
     });
+    el.addEventListener('click', () => { if (!isFrozen()) el.classList.toggle('aberta'); });
     el.addEventListener('pointerleave', () => { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); });
   });
 </script>
@@ -44,6 +45,9 @@ const img = { src: src(480), srcset: `${src(480)} 480w, ${src(800)} 800w`, sizes
   @keyframes capa-surge { 0%, 92% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes rasgo-esq { from { transform: translateX(-16%) rotate(-5deg); opacity: 0; } 35% { opacity: 1; } }
   @keyframes rasgo-dir { from { transform: translateX(16%) rotate(5deg); opacity: 0; } 35% { opacity: 1; } }
+  :global(html.motion) .capa-viva:global(.aberta) .inteira { animation: none; opacity: 0; }
+  :global(html.motion) .capa-viva:global(.aberta) .esq { transform: translateX(-5%) rotate(-2deg); }
+  :global(html.motion) .capa-viva:global(.aberta) .dir { transform: translateX(5%) rotate(2deg); }
   @media (hover: hover) {
     :global(html.motion) .capa-viva:hover .inteira { animation: none; opacity: 0; }
     :global(html.motion) .capa-viva:hover .esq { transform: translateX(-3%) rotate(-1.2deg); }

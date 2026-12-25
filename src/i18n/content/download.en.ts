@@ -16,6 +16,11 @@ export const download: DownloadContent = {
   button: 'Notify me',
   privacyLine:
     'We keep your email, the page language and the date you agreed, on our own server. We don’t sell it, don’t infer from it, don’t hand it to anyone. (Yes — the irony has not escaped us.)',
+  lock: { label: 'Time lock · 22 May', digit: ['turn the tens of the year', 'turn the units of the year'],
+    notes: { now: 'Opens in {n} days. The date is no accident.', born: 'Clack. That unlocked something else.', near: 'Close. The coin existed that year, but no one had bought anything with it.', locked: 'Nothing. Still locked.', late: 'By then it will already be free.' } },
+  meter: { typed: 'You typed {n} characters. Sent: 0.', sending: 'Sending now, because you said so.', sent: 'Sent: 1 email.', lost: 'It left here, but was not saved.' },
+  inside: { open: 'see what the button sends', note: 'This is what leaves your browser, and nothing else. The server adds the date and the consent text.' },
+  daysLeft: '{n} days left',
   freeStamp: 'Free on 22 May 2028',
   hintA: '© all rights reserved · CC BY-SA 4.0 on 22 May 2028 · ',
   hintB: "don't trust, verify",

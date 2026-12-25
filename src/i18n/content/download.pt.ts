@@ -15,6 +15,11 @@ export const download = {
   button: 'Quero ser avisado',
   privacyLine:
     'Guardamos o teu e-mail, o idioma da página e a data do teu aceite, no nosso servidor. Não vendemos, não inferimos, não entregamos a ninguém. (Sim — a ironia não passou despercebida.)',
+  lock: { label: 'Tranca de tempo · 22 de maio de', digit: ['girar a dezena do ano', 'girar a unidade do ano'],
+    notes: { now: 'Abre em {n} dias. A data não foi escolhida por acaso.', born: 'Estalo. Isto destrancou outra coisa.', near: 'Perto. Nesse ano a moeda já existia, mas ninguém tinha comprado nada com ela.', locked: 'Nada. Ainda trancado.', late: 'Nesse ano ele já vai estar livre.' } },
+  meter: { typed: 'Você digitou {n} caracteres. Enviados: 0.', sending: 'Enviando agora, porque você mandou.', sent: 'Enviado: 1 e-mail.', lost: 'Saiu daqui, mas não foi guardado.' },
+  inside: { open: 'ver o que o botão envia', note: 'É isto que sai do seu navegador, e nada mais. O servidor acrescenta a data e o texto do aceite.' },
+  daysLeft: 'faltam {n} dias',
   freeStamp: 'Livre em 22/05/2028',
   hintA: '© todos os direitos reservados · CC BY-SA 4.0 em 22/05/2028 · ',
   hintB: "don't trust, verify",

@@ -10,6 +10,8 @@ export const book = {
     'Não-ficção. 7 capítulos. A tese: a tecnologia que prometia libertar — criptografia, blockchain, IA — foi capturada por Estados e corporações e virou o braço mais eficiente de controle que já existiu. O padrão é estrutural, não acidente.',
   meta: '≈ 170 páginas · ~37 mil palavras · 7 capítulos + conclusão + manifesto · © todos os direitos reservados · CC BY-SA 4.0 em 22/05/2028',
   indexTag: 'Índice de provas',
+  broken: 'não confere',
+  tamper: 'adulterar a prova',
   chapters: [
     ['CAP 01', 'A internet que nunca mais foi nossa'],
     ['CAP 02', 'Privacidade: a coisa que tentaram codificar como direito'],
@@ -36,10 +38,15 @@ export const book = {
       text: 'Privacidade não é o direito de esconder uma coisa feia. É o direito de fazer merda em paz, de errar, de mudar — e, para milhões de pessoas, é o direito anterior a todos: o de continuar existindo.',
     },
   ] as { tilt: 1 | 2 | 3; freq: string; cap: string; text: string }[],
+  opened: 'ROMPIDO',
+  secretPage: {
+    title: 'Página IV · Não consta no inventário', seal: 'SEM REGISTRO',
+    text: 'Não confie no Estado. Não confie na empresa. Não confie em mim. Verifique.', link: 'Comece por mim: verifique o informante',
+  },
   sampleTag: 'Amostra apreendida',
   folds: [
     {
-      title: 'Página I · Capítulo 1', seal: 'SELO ROMPIDO',
+      title: 'Página I · Capítulo 1', seal: 'SELADO',
       paras: [
         'Esse é o ponto onde este livro começa. Não em uma conspiração estatal. Não em uma falha de software. Não em um vilão isolado. No fato banal de que a maior multa de privacidade da história mudou exatamente nada — porque o problema nunca esteve em uma empresa. Estava, e segue, em uma arquitetura. Vamos chamá-la pelos nomes que ela usa.',
       ],
@@ -60,7 +67,7 @@ export const book = {
     },
   ],
   epigraph: '"Wer sich nicht selbst befiehlt, / Bleibt immer ein Knecht."',
-  epigraphCredit: '— Johann Wolfgang von Goethe · quem não comanda a si mesmo permanece servo.',
+  epigraphCredit: '— Johann Wolfgang von Goethe · quem não comanda a si mesmo permanece sempre servo.',
   hintA: 'o documento completo sai livre em 22/05/2028 · ',
   hintLink: 'ser avisado',
 };

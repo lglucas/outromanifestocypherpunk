@@ -10,6 +10,8 @@ services:
     env_file: .env
     environment:
       TZ: America/Sao_Paulo
+    # Arquivos do cofre (pt.epub, en.epub): so no servidor, so leitura.
+    volumes: ["./cofre:/app/cofre:ro"]
     mem_limit: 512m
     healthcheck:
       test: ["CMD", "node", "-e", "fetch(\"http://localhost:3000/\").then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]

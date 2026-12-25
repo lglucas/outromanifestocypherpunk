@@ -2,7 +2,7 @@
 // Anexo C (aviso de lançamento + liberação 22/05/2028), compartilhado por `/download` e `/en/download`. D3.
 import DossieFrame from '../../layouts/DossieFrame.astro';
 import LivingCover from '../dossie/LivingCover.astro';
-import { AMAZON_URL } from '../../config/links';
+import { AMAZON_URL, LAUNCH_DATE } from '../../config/links';
 import { t } from '../../i18n/ui';
 import { pathFor } from '../../i18n/routes';
 import { CONSENT_STATEMENTS } from '../../features/lead-capture/consent';
@@ -14,7 +14,10 @@ const { lang } = Astro.props;
 const c = lang === 'en' ? en : pt;
 const d = t(lang);
 const buy = AMAZON_URL[lang];
-const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg });
+const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg, meter: c.meter });
+const daysTo = (date: string) => Math.max(0, Math.ceil((Date.parse(date) - Date.now()) / 86_400_000));
+const launchIn = daysTo(LAUNCH_DATE);
+const lockNotes = { ...c.lock.notes, now: c.lock.notes.now.replace('{n}', daysTo('2028-05-22').toLocaleString(lang === 'en' ? 'en' : 'pt-BR')) };
 ---
 <DossieFrame lang={lang} routeKey="download" title={c.title} description={c.description}>
   <div class="folha-tag">{c.tag}</div>
@@ -22,26 +25,56 @@ const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg });
 
   <div class="com-capa">
   <div class="liberation">
-    <h3>{c.h3}</h3>
+    <h2 class="lib-t">{c.h3}</h2>
+    <div class="tranca" data-year-lock data-notes={JSON.stringify(lockNotes)}>
+      <span class="rot">{c.lock.label}</span>
+      <span class="ano"><span>2</span><span>0</span><button type="button" data-digit data-size="5" aria-label={c.lock.digit[0]}>2</button><button type="button" data-digit data-size="10" aria-label={c.lock.digit[1]}>8</button></span>
+      <span class="diz" data-lock-say role="status">{lockNotes.now}</span>
+    </div>
     <p class="intro" set:html={c.introHtml} />
     <form class="capture" data-capture data-cfg={formCfg} novalidate>
-      <input type="email" name="email" placeholder={c.placeholder} aria-label={c.emailAria} />
+      <input type="email" name="email" autocomplete="email" placeholder={c.placeholder} aria-label={c.emailAria} />
       <button class="btn-notify" type="submit">{c.button}</button>
       <p class="consent">{CONSENT_STATEMENTS[lang]} <a href={pathFor('privacy', lang)}>{d.privacyPolicy}</a></p>
     </form>
+    <p class="medidor" data-meter aria-hidden="true">{c.meter.typed.replace('{n}', '0')}</p>
     <div class="capture-ok" data-capture-msg role="status" aria-live="polite"></div>
 
-    <p style="font-size:12px;color:var(--cinza-morto);letter-spacing:.04em;margin:0 0 20px;max-width:560px;line-height:1.6;">{c.privacyLine}</p>
+    <p class="priv">{c.privacyLine}</p>
+    <details class="avesso"><summary>{c.inside.open}</summary><pre data-inside></pre><p>{c.inside.note}</p></details>
 
     <div class="cta-stamps">
-      <span class="cta-stamp cta-free cta-disabled"><span class="ink"></span>{c.freeStamp}</span>
+      <button type="button" class="cta-stamp cta-free" data-peel="0"><span class="ink"></span>{c.freeStamp}</button>
       {buy ? (
         <a class="cta-stamp cta-buy" href={buy} target="_blank" rel="noopener"><span class="ink"></span>{d.ctaAmazon}</a>
       ) : (
-        <span class="cta-stamp cta-buy cta-disabled"><span class="ink"></span>{d.ctaAmazonSoon}</span>
+        <span class="cta-stamp cta-buy cta-disabled"><span class="ink"></span>{d.ctaAmazonSoon}{launchIn > 0 && <small>{c.daysLeft.replace('{n}', String(launchIn))}</small>}</span>
       )}
     </div>
     <style>
+      .lib-t { font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: clamp(18px,3vw,26px); color: var(--brasa2); margin: 0 0 12px; letter-spacing: .02em; }
+      .tranca { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; margin: 0 0 18px; padding: 12px 16px; border: 1px solid #333a41; border-radius: 6px; background: #0b0d10; max-width: 560px; }
+      .tranca .rot { font-size: 14px; color: var(--aco2); }
+      .tranca .ano { display: inline-flex; gap: 4px; font-family: 'Saira Stencil One', sans-serif; font-size: 27px; line-height: 1; }
+      .tranca .ano > * { width: 34px; height: 46px; display: grid; place-items: center; border-radius: 4px; background: linear-gradient(#0a0b0d, #2b3239 48%, #1b2025 52%, #08090b); color: var(--osso); }
+      .tranca button { all: unset; box-sizing: border-box; cursor: ns-resize; box-shadow: 0 0 0 1px var(--aco); overflow: hidden; }
+      .tranca button:is(:hover, :focus-visible) { box-shadow: 0 0 0 2px var(--brasa2); }
+      html.motion .tranca button.girou { animation: rola .22s ease-out; }
+      @keyframes rola { from { transform: translateY(-14px) rotateX(60deg); opacity: .2; } }
+      .tranca .diz { grid-column: 1 / 3; font-size: 13.5px; line-height: 1.5; color: var(--cinza-morto); min-height: 2.9em; }
+      .tranca[data-state='born'] .diz { color: #3dff8a; } .tranca[data-state='born'] .ano > * { color: var(--brasa2); }
+      .medidor { margin: -12px 0 14px; font-size: 13px; color: var(--aco2); font-variant-numeric: tabular-nums; }
+      .priv { font-size: 13px; color: var(--cinza-morto); margin: 0 0 8px; max-width: 560px; line-height: 1.6; }
+      .avesso { margin: 0 0 24px; max-width: 560px; font-size: 13px; }
+      .avesso summary { cursor: pointer; padding: 10px 0; color: var(--brasa2); }
+      .avesso pre { margin: 4px 0 8px; padding: 14px; background: #050607; border: 1px solid #2a3037; border-radius: 4px; color: #3dff8a; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .avesso p { margin: 0; color: var(--cinza-morto); }
+      button.cta-free { background: none; cursor: pointer; transform-origin: 0 50%; transition: transform .35s cubic-bezier(.3,1.6,.5,1), box-shadow .2s; }
+      button.cta-free:focus-visible { outline: 2px solid var(--osso); outline-offset: 5px; }
+      button.cta-free::after { content: ''; position: absolute; right: -3px; top: -3px; width: var(--dobra, 9px); height: var(--dobra, 9px); background: linear-gradient(225deg, #0f1215 50%, #ffb37a 50%); transition: width .2s, height .2s; }
+      [data-peel='1'] { --dobra: 16px; } [data-peel='2'] { --dobra: 26px; }
+      [data-peel='3'].cta-free { transform: rotate(13deg); }
+      .cta-buy small { font-family: var(--font-mono); font-size: 12px; text-transform: none; opacity: .85; }
       .cta-disabled { cursor: default; opacity: .7; }
       .consent { flex-basis: 100%; margin: 2px 0 0; font-size: 12px; line-height: 1.6; color: var(--osso); max-width: 560px; }
       .consent a { color: var(--brasa2); }
@@ -57,37 +90,59 @@ const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg });
 </DossieFrame>
 
 <script>
+  import { initDownload } from '../../features/motion/download';
   import { validateEmail } from '../../features/lead-capture/validate-email';
+  initDownload();
   const form = document.querySelector<HTMLFormElement>('[data-capture]');
   const msg = document.querySelector<HTMLElement>('[data-capture-msg]');
   const cfg = JSON.parse(form?.dataset.cfg ?? '{}') as {
-    lang: string; name: string; msg: Record<'invalid' | 'processing' | 'ok' | 'fail', string>;
+    lang: string; name: string; meter: Record<'typed' | 'sending' | 'sent' | 'lost', string>; msg: Record<'invalid' | 'processing' | 'ok' | 'fail', string>;
   };
+  const field = form?.querySelector<HTMLInputElement>('input[name="email"]');
+  const meter = document.querySelector<HTMLElement>('[data-meter]');
+  const inside = document.querySelector<HTMLElement>('[data-inside]');
+  // O espelho e o envio usam o mesmo corpo: o que a pessoa vê é o que sai.
+  const payload = () => ({ name: cfg.name, email: (field?.value ?? '').trim(), lang: cfg.lang });
+  const mirror = () => {
+    if (meter) meter.textContent = cfg.meter.typed.replace('{n}', String(field?.value.length ?? 0));
+    if (inside) inside.textContent = JSON.stringify(payload(), null, 2);
+  };
+  field?.addEventListener('input', () => { field.removeAttribute('aria-invalid'); mirror(); });
+  if (form) mirror();
+  let sending = false;
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!msg) return;
+    if (!msg || sending) return;
     const input = form.querySelector<HTMLInputElement>('input[name="email"]');
     const email = (input?.value ?? '').trim();
     if (!validateEmail(email).ok) {
       msg.style.color = 'var(--alarme-texto)';
       msg.textContent = cfg.msg.invalid;
+      input?.setAttribute('aria-invalid', 'true');
+      input?.focus();
       return;
     }
     msg.style.color = 'var(--brasa2)';
     msg.textContent = cfg.msg.processing;
+    sending = true;
+    if (meter) meter.textContent = cfg.meter.sending;
     try {
       const res = await fetch('/api/enter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: cfg.name, email, lang: cfg.lang }),
+        body: JSON.stringify(payload()),
       });
       const data = (await res.json()) as { registered?: boolean };
       if (!res.ok || !data.registered) throw new Error('not registered');
       msg.textContent = cfg.msg.ok;
       if (input) input.value = '';
+      if (meter) meter.textContent = cfg.meter.sent;
     } catch {
       msg.style.color = 'var(--alarme-texto)';
       msg.textContent = cfg.msg.fail;
+      if (meter) meter.textContent = cfg.meter.lost;
+    } finally {
+      sending = false;
     }
   });
 </script>

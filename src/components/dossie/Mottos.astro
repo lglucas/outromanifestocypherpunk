@@ -1,0 +1,55 @@
+---
+// Lemas em carimbo. Cada um se mexe do jeito que a frase diz e explica o que quer dizer ao toque.
+import { MOTTOS, mottoText } from '../../i18n/content/mottos';
+import type { Lang } from '../../i18n/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = mottoText[lang];
+---
+<div class="mottos" data-mottos data-why={JSON.stringify(c.why)} data-checked={c.checked} data-zero={c.zero} data-nomath={c.noMath}>
+  <div class="stamp-row">
+    {MOTTOS.map((m) => (
+      <button type="button" data-motto={m.id} aria-expanded="false" aria-controls="motto-why"
+        class:list={['stamp', 'big', m.tone, `r${m.rot}`]} data-fx style={`--d:${(m.rot - 1) * 0.13}s`} aria-label={m.text}>
+        <span aria-hidden="true">{m.text.split(' ').map((w, i) => <>{i > 0 && ' '}<span class="w">{Array.from(w).map((l, j) => <span class="l" style={`--n:${j}`}>{l}</span>)}</span></>)}</span>
+      </button>
+    ))}
+  </div>
+  <p class="motto-why" id="motto-why" data-motto-why role="status">{c.hint}</p>
+</div>
+
+<script>
+  import { initMottos } from '../../features/motion/mottos';
+  document.querySelectorAll<HTMLElement>('[data-mottos]').forEach(initMottos);
+</script>
+
+<style>
+  .mottos { margin: 34px 0 30px; }
+  .stamp-row { margin-bottom: 0; }
+  button.stamp { background: none; cursor: pointer; overflow: visible; transition: scale .24s cubic-bezier(.3,1.6,.5,1), opacity .12s, filter .2s; transition-delay: var(--d, 0s); }
+  button.stamp:hover, button.stamp:focus-visible, button.stamp[aria-expanded='true'] { opacity: 1; filter: none; -webkit-mask-image: none; mask-image: none; }
+  button.stamp:focus-visible { outline: 2px solid var(--osso); outline-offset: 5px; }
+  .w { display: inline-block; white-space: nowrap; }
+  .l { display: inline-block; }
+  .motto-why { min-height: 5em; max-width: 640px; margin: 22px 0 0; font-size: 14.5px; line-height: 1.65; color: var(--cinza-morto); overflow-wrap: anywhere; }
+  .motto-why.on { color: var(--osso); }
+  .motto-why :global(code) { display: block; margin-top: 6px; font-size: 12px; color: #3dff8a; }
+
+  /* de tempos em tempos um carimbo bate de novo */
+  :global(html.motion) .stamp.bate { animation: bate .42s cubic-bezier(.3,1.5,.5,1); }
+  @keyframes bate { 0% { scale: 1; } 35% { scale: 1.1; } 62% { scale: .97; } 100% { scale: 1; } }
+
+  /* a lei se escreve letra por letra */
+  :global(html.motion) [data-motto='code']:is(:hover, .toca) .l { animation: digita .9s steps(1) both; animation-delay: calc(var(--n) * .07s); }
+  @keyframes digita { 0% { opacity: 0; } 12%, 100% { opacity: 1; } }
+
+  /* privacidade: tarja passa por cima e solta */
+  [data-motto='privacy']::after { content: ''; position: absolute; inset: 4px 6px; background: #050505; scale: 0 1; transform-origin: left; transition: scale .45s cubic-bezier(.7,0,.2,1); }
+  :global(html.motion) [data-motto='privacy']:is(:hover, .toca)::after { animation: tarja 1.7s cubic-bezier(.7,0,.2,1); }
+  @keyframes tarja { 0% { scale: 0 1; transform-origin: left; } 35%, 60% { scale: 1 1; transform-origin: left; } 61% { transform-origin: right; } 100% { scale: 0 1; transform-origin: right; } }
+
+  /* a liberdade sobe, a conveniência despenca */
+  [data-motto='freedom'] .w { transition: transform .5s cubic-bezier(.3,1.5,.5,1), opacity .4s; }
+  :global(html.motion) [data-motto='freedom']:is(:hover, .toca) .w:first-child { transform: translateY(-7px) scale(1.12); }
+  :global(html.motion) [data-motto='freedom']:is(:hover, .toca) .w:last-child { transform: translateY(9px) rotate(5deg); opacity: .4; }
+</style>

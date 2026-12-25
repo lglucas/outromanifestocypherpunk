@@ -1,54 +1,89 @@
 ---
 // Ficha do sujeito (SUJEITO) no layout do protótipo. Valores reais preenchidos no cliente. D3: i18n.
 import HoodedFigure from './dossie/svg/HoodedFigure.astro';
+import Scores from './dossie/Scores.astro';
 import RedactBlock from './dossie/RedactBlock.astro';
 import { subject as pt } from '../i18n/content/subject.pt';
 import { subject as en } from '../i18n/content/subject.en';
 import { langOf } from '../i18n/ui';
-const c = langOf(Astro.currentLocale) === 'en' ? en : pt;
+import { STREET_CAMS } from '../config/street-cams';
+const lang = langOf(Astro.currentLocale) === 'en' ? 'en' : 'pt';
+const c = lang === 'en' ? en : pt;
+const cams = STREET_CAMS.map(({ id, place, credit, tz }) => ({ id, place: place[lang], credit, tz }));
 ---
 <div data-live-file>
 <div class="subject-grid">
   <div data-live>
     <div class="field"><span class="k">{c.subject}</span><span class="v big"><span data-egg="nome" data-type>{c.placeholder}</span> <span style="color:var(--brasa2)">{c.you}</span></span></div>
-    <div class="field"><span class="k">{c.location}</span><span class="v" data-egg="localizacao" data-type>—</span></div>
-    <div class="field"><span class="k">{c.carrier}</span><span class="v" data-egg="operadora" data-type>—</span></div>
-    <div class="field"><span class="k">{c.device}</span><span class="v" data-egg="maquina" data-type>—</span></div>
-    <div class="field"><span class="k">{c.ip}</span><span class="v" data-egg="ip" data-type>—</span></div>
-    <div class="status-line"><span class="k">{c.prediction}</span><br /><span class="v" data-type>{c.predictionValue}</span></div>
+    <div class="field"><span class="k">{c.location} <i>{c.from.net}</i></span><span class="v" data-egg="localizacao" data-type>—</span></div>
+    <div class="field"><span class="k">{c.carrier} <i>{c.from.net}</i></span><span class="v" data-egg="operadora" data-type>—</span></div>
+    <div class="field"><span class="k">{c.device} <i>{c.from.browser}</i></span><span class="v" data-egg="maquina" data-type>—</span></div>
+    <div class="field"><span class="k">{c.ip} <i>{c.from.net}</i></span><span class="v" data-egg="ip" data-type>—</span></div>
+    <div class="status-line" data-prediction><span class="k">{c.prediction}</span><br /><span class="v" data-type>{c.predictionValue}</span> <span class="reav">{c.review}</span>
+      <span class="conf">{c.confidence}: <b data-conf>98%</b></span><span class="conf-bar" aria-hidden="true"><i data-conf-bar></i></span></div>
     <p class="origem">{c.source}</p>
   </div>
   <div>
-    <div class="mug">
+    <div class="mug" data-capture data-phase="idle" data-sheets="/captura/rostos-1.webp,/captura/rostos-2.webp"
+      data-cams={JSON.stringify(cams)} data-text={JSON.stringify(c.capture)}>
       <HoodedFigure />
+      <div class="cap-faces" data-cap-faces></div>
+      <video class="cap-video" data-cap-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <canvas class="cap-marks" data-cap-marks width="352" height="288" aria-hidden="true"></canvas>
+      <div class="cap-target" aria-hidden="true"></div>
+      <div class="cap-hud" aria-hidden="true"><b data-cap-msg></b><span data-cap-label></span></div>
       <div class="grid-h"></div>
       <span class="corner c1"></span><span class="corner c2"></span>
       <span class="corner c3"></span><span class="corner c4"></span>
       <span class="scanid"></span>
     </div>
     <div class="mug-cap">{c.mugCap}</div>
+    <p class="cap-note">{c.captureNote} <span data-cap-credit></span></p>
   </div>
 </div>
 
-<div class="scores" data-live>
-  {c.scores.map((s) => (
-    <div class={s.danger ? 'score danger' : 'score'}><div class="lbl">{s.lbl}</div><div class="val">{s.val}</div><div class="bars" data-type>{s.bars}</div><div class="note" data-progress={s.danger ? '' : undefined}>{s.note}</div></div>
-  ))}
-</div>
+<Scores />
 </div>
 
 <div class="folha-tag">{c.analystTag}</div>
-<RedactBlock>
+<RedactBlock retarja>
   <p style="margin:0;" set:html={c.analystNote} />
 </RedactBlock>
 
 <script>
   import { fillEasterEggs } from '../features/dossie/fill-easter-eggs';
   import { initLiveFile } from '../features/motion/live-file';
+  import { initCapture } from '../features/motion/capture';
   const file = document.querySelector<HTMLElement>('[data-live-file]');
+  const mug = document.querySelector<HTMLElement>('[data-capture]');
+  if (mug) void initCapture(mug);
   void fillEasterEggs().then(() => file && initLiveFile(file));
 </script>
 
 <style>
+  .field .k i { float: right; font-style: normal; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0; text-transform: none; color: #8b949c; }
+  .status-line { position: relative; overflow: hidden; }
+  .conf { display: block; margin-top: 8px; font-size: 12.5px; color: var(--cinza-morto); }
+  .conf-bar { display: block; height: 3px; margin-top: 6px; background: rgba(255,255,255,.08); }
+  .conf-bar i { display: block; height: 100%; background: var(--alarme-texto); transform-origin: left; transition: scale .3s; }
+  .reav { display: none; margin-left: 8px; font-family: var(--font-display); font-weight: 600; font-size: 13px; color: #3dff8a; }
+  :global(html.leu-tudo) .reav { display: inline-block; }
+  :global(html.leu-tudo) .status-line .v { text-decoration: line-through; text-decoration-color: var(--alarme); text-decoration-thickness: 2px; }
+
   .origem { margin: 12px 0 0; font-size: 13px; color: var(--cinza-morto); }
+  .mug { aspect-ratio: 352 / 288; max-width: 440px; }
+  .cap-faces, .cap-video, .cap-marks, .cap-target { position: absolute; opacity: 0; }
+  .cap-video, .cap-marks { inset: 0; width: 100%; height: 100%; }
+  .cap-video { filter: grayscale(.55) contrast(1.08); }
+  .cap-faces { top: 0; bottom: 0; left: 50%; aspect-ratio: 1; transform: translateX(-50%); background-size: 500% 500%; }
+  .cap-target { left: 50%; top: 14%; width: 44%; height: 66%; transform: translateX(-50%); border: 1.5px dashed #3dff8a; }
+  .cap-hud { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 14px 9px; display: grid; gap: 2px; opacity: 0;
+    background: rgba(5, 8, 10, .9); color: #3dff8a; font-size: 11px; line-height: 1.35; }
+  .cap-hud b { font-family: var(--font-display); font-weight: 500; font-size: 14px; letter-spacing: .06em; }
+  .mug:not([data-phase='idle']) .cap-hud { opacity: 1; }
+  [data-phase='faces'] :is(.cap-faces, .cap-target) { opacity: 1; }
+  [data-phase='street'] :is(.cap-video, .cap-marks) { opacity: 1; }
+  .mug:not([data-phase='idle']) :is(.c3, .c4) { opacity: 0; }
+  [data-phase='none'] .cap-hud { color: var(--brasa2); }
+  .cap-note { margin: 8px auto 0; max-width: 440px; font-size: 12px; line-height: 1.5; color: var(--cinza-morto); text-align: center; }
 </style>

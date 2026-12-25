@@ -2,6 +2,7 @@
 // Anexo B (o informante), compartilhado por `/autor` e `/en/author`. Sprint D3.
 import DossieFrame from '../../layouts/DossieFrame.astro';
 import HoodedFigure from '../dossie/svg/HoodedFigure.astro';
+import WitnessFigure from '../dossie/svg/WitnessFigure.astro';
 import RedactBlock from '../dossie/RedactBlock.astro';
 import Redact from '../dossie/Redact.astro';
 import Stamp from '../dossie/Stamp.astro';
@@ -20,22 +21,25 @@ const c = lang === 'en' ? en : pt;
 
   <div class="annexB">
     <div>
-      <div class="mug">
+      <button type="button" class="mug trava" data-informant data-depth data-words={JSON.stringify(c.mugWords)} aria-label={c.mugAria}>
         <HoodedFigure />
         <span class="corner c1"></span><span class="corner c2"></span>
         <span class="corner c3"></span><span class="corner c4"></span>
         <span class="scanid"></span>
-      </div>
-      <div class="mug-cap">{c.mugCap}</div>
+      </button>
+      <div class="mug-cap" data-informant-cap role="status">{c.mugCap}</div>
     </div>
     <div>
-      {c.fields.map((f) => (
-        <div class="field"><span class="k">{f.k}</span><span class={f.big ? 'v big' : 'v'} set:html={f.vHtml} /></div>
+      {c.fields.map((f, i) => (
+        <div class:list={['field', { gaveta: i === 2 }]}><span class="k">{f.k}</span><span class={f.big ? 'v big' : 'v'} set:html={f.vHtml} />
+          {i === 2 && <button type="button" class="puxador" data-drawer aria-expanded="false" aria-controls="gaveta" aria-label={c.drawer}><i /></button>}
+        </div>
       ))}
-      <div class="field"><span class="k">{c.afterK}</span><span class="v"><Fragment set:html={c.afterHtml} /> <Stamp tone="cold" rot={3}>COMPLIANCE.CC</Stamp></span></div>
+      <p class="papel" id="gaveta" hidden>{c.drawerText}</p>
+      <div class="field"><span class="k">{c.afterK}</span><span class="v"><Fragment set:html={c.afterHtml} /> <button type="button" class="oraculo" data-oracle data-note={c.oracleNote}>{c.oracle.map((o, i) => <>{i > 0 && ' · '}<span>{o}</span></>)}</button> <Stamp tone="cold" rot={3}>COMPLIANCE.CC</Stamp></span><span class="aviso" data-oracle-note role="status"></span></div>
 
       <div class="folha-tag">{c.confessionTag}</div>
-      <RedactBlock>
+      <RedactBlock scroll>
         <p style="margin:0;">{c.confession}</p>
       </RedactBlock>
     </div>
@@ -44,8 +48,8 @@ const c = lang === 'en' ? en : pt;
   <div class="folha-tag">{c.testimonyTag}</div>
   <div class="annexB">
     <div>
-      <div class="mug" style="max-width:160px;">
-        <HoodedFigure />
+      <div class="mug solta" style="max-width:160px;" data-depth>
+        <WitnessFigure />
         <span class="corner c1"></span><span class="corner c2"></span>
         <span class="corner c3"></span><span class="corner c4"></span>
       </div>
@@ -55,10 +59,57 @@ const c = lang === 'en' ? en : pt;
       <blockquote>{c.quoteA}<Redact>{c.quoteRedacted}</Redact>{c.quoteB}</blockquote>
       <span class="signature">{c.signature}</span>
       <div class="sig-meta">{c.sigMeta}</div>
+      <p class="objecao" data-objection role="status" hidden>{c.objection} <a href={pathFor('book', lang)}>{c.objectionLink}</a>.</p>
     </div>
   </div>
 
   <CtaStamps />
 
-  <p class="hint">{c.hintA}<span><a href={pathFor('book', lang)} style="color:var(--brasa2)">{c.hintLink}</a></span></p>
+  <p class="hint"><button type="button" class="ponto" data-comma data-almost={c.almost}>{c.hintA}</button> <span><a href={pathFor('book', lang)} style="color:var(--brasa2)">{c.hintLink}</a></span></p>
+  <p class="hint nota" data-comma-note role="status" hidden>{c.commaNote}</p>
 </DossieFrame>
+
+<script>
+  import { initAuthor } from '../../features/motion/author';
+  initAuthor();
+</script>
+
+<style>
+  button.mug { all: unset; box-sizing: border-box; display: block; aspect-ratio: 3/4; width: 100%; max-width: 230px; border: 1px solid #2c3137; border-radius: 4px; position: relative; overflow: hidden; cursor: pointer; background: linear-gradient(180deg, #202830, #0c0e10); }
+  button.mug:focus-visible { outline: 2px solid var(--brasa2); outline-offset: 3px; }
+  .mug :global(.capuz) { width: 100%; height: 100%; }
+  .mug :global(.cam1) { transform: translate(calc(var(--dx, 0) * 2px), calc(var(--dy, 0) * 1px)); }
+  .mug :global(.cam2) { transform: translate(calc(var(--dx, 0) * 4px), calc(var(--dy, 0) * 2px)); }
+  .mug :global(.cam3) { transform: translate(calc(var(--dx, 0) * 8px), calc(var(--dy, 0) * 5px)); }
+  .mug :global(.olho) { opacity: 0; }
+  .mug:global(.olhos) :global(.olho) { opacity: 1; filter: drop-shadow(0 0 3px #ff6a1a); }
+  .mug .corner { transition: inset .3s, opacity .3s; }
+  .trava:is(:hover, :focus-visible) .c1 { top: 24%; left: 24%; } .trava:is(:hover, :focus-visible) .c2 { top: 24%; right: 24%; }
+  .trava:is(:hover, :focus-visible) .c3 { bottom: 34%; left: 24%; } .trava:is(:hover, :focus-visible) .c4 { bottom: 34%; right: 24%; }
+  .trava:is(:hover, :focus-visible) .corner { border-color: var(--alarme-texto); opacity: 1; }
+  .solta:hover .corner { opacity: .15; }
+  :global(html.frozen) .scanid { display: none; }
+  .mug-cap { font-size: 12px; letter-spacing: .06em; }
+  .gaveta { position: relative; padding-bottom: 26px; margin-bottom: 0; transition: translate .25s; }
+  .gaveta:hover { translate: 0 3px; }
+  .puxador { all: unset; position: absolute; left: 50%; bottom: -10px; translate: -50% 0; width: 110px; height: 44px; display: grid; place-items: center; cursor: pointer; }
+  .puxador i { width: 58px; height: 8px; border-radius: 4px; background: linear-gradient(#b7c6d0, #56646e 60%, #262e34); box-shadow: 0 3px 5px #000; }
+  .puxador:is(:hover, :focus-visible) i { background: linear-gradient(#ffd3a3, var(--brasa2) 60%, #5a1f08); }
+  .puxador:focus-visible { outline: 2px solid var(--brasa2); }
+  .papel { margin: 0 14px 12px; padding: 26px 18px 16px; background: #cfc5b0; color: #1c1a16; font-family: var(--font-corpo); border-radius: 0 0 5px 5px; box-shadow: inset 0 12px 12px -8px rgba(0, 0, 0, .6); }
+  :global(html.motion) .papel { animation: puxa .45s cubic-bezier(.2,.9,.3,1); }
+  @keyframes puxa { from { transform: translateY(-40px); opacity: 0; } }
+  .gaveta + .papel[hidden] + .field { margin-top: 12px; }
+  .oraculo { all: unset; cursor: pointer; min-height: 32px; font-weight: 600; }
+  .oraculo:focus-visible { outline: 2px solid var(--brasa2); outline-offset: 3px; }
+  .oraculo span { opacity: .75; transition: color .12s, opacity .12s, text-shadow .12s; }
+  .oraculo :global(.aceso) { opacity: 1; color: var(--brasa2); text-shadow: 0 0 12px rgba(224, 115, 31, .7); }
+  .aviso { display: block; min-height: 1.5em; margin-top: 6px; font-size: 12.5px; color: var(--cinza-morto); }
+  .field :global(.grifo) { background: linear-gradient(transparent 55%, rgba(224, 115, 31, .42) 55%); }
+  .testimony :global(.redact.tenta)::after { clip-path: inset(0 55% 0 0); opacity: 1; }
+  .testimony :global(.redact) { cursor: pointer; }
+  .objecao { margin: 16px 0 0; font-size: 14px; color: #3dff8a; } .objecao a { color: var(--brasa2); }
+  .signature { transition: letter-spacing .4s; } .testimony:hover .signature { letter-spacing: .02em; }
+  .ponto { all: unset; cursor: pointer; } .ponto:focus-visible { outline: 2px solid var(--brasa2); } .ponto:global(.virgula) { color: var(--brasa2); }
+  .nota { margin-top: 8px; color: var(--osso); }
+</style>
