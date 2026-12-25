@@ -1,0 +1,36 @@
+---
+// "Congelar vigilância": liga e desliga o movimento. Nasce escondido: sem script não há o que desligar. Onda 2.
+import { FREEZE_KEY } from '../../features/motion/freeze';
+import { t, langOf } from '../../i18n/ui';
+const d = t(langOf(Astro.currentLocale));
+---
+<button type="button" class="freeze" data-freeze data-stop={d.freeze} data-resume={d.unfreeze} aria-label={d.freeze} hidden>
+  <span class="ico" aria-hidden="true"></span><span class="txt" data-freeze-label>{d.freeze}</span>
+</button>
+
+<script is:inline define:vars={{ key: FREEZE_KEY }}>
+  // Inline para decidir antes da primeira pintura; mesma regra de decideFrozen().
+  (() => {
+    let s = null;
+    try { s = localStorage.getItem(key); } catch { /* modo restrito */ }
+    const on = s === '1' || (s !== '0' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    document.documentElement.classList.add(on ? 'frozen' : 'motion');
+  })();
+</script>
+<script>
+  import { initFreeze } from '../../features/motion/freeze';
+  import { initEntrances } from '../../features/motion/stage';
+  initFreeze();
+  initEntrances();
+</script>
+
+<style>
+  .freeze { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 0 9px; background: transparent;
+    border: 1px solid var(--aco); border-radius: 3px; color: var(--aco2); font: inherit; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  .freeze[hidden] { display: none; }
+  .freeze:hover, .freeze.on { color: var(--brasa2); border-color: var(--brasa); }
+  .ico { width: 8px; height: 9px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+  .on .ico { width: 0; height: 0; border-left: 8px solid currentColor; border-right: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+  @media (max-width: 760px) { .txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .freeze { min-height: 32px; min-width: 36px; justify-content: center; } }
+</style>

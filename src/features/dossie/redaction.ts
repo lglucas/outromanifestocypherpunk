@@ -3,10 +3,20 @@ import { nextReveal, docLang } from './reveal-state';
 // Interações do dossiê: revelar tarjas ao rolar + botão toggle + seções dobráveis.
 // Port da mecânica de 03-dossie.html.
 export function initRedaction(doc: Document = document): void {
-  // Blocos com botão manual (REVELAR) NÃO abrem sozinhos ao rolar — só no clique.
+  // Blocos com botão manual (REVELAR) só abrem no clique, menos o marcado com data-auto (o primeiro trecho).
   const blocks = Array.from(doc.querySelectorAll<HTMLElement>('.redact-block, .redact')).filter(
-    (b) => !b.closest('.transcript, .redact-group')?.querySelector('[data-reveal]'),
+    (b) => b.closest('[data-auto]') || !b.closest('.transcript, .redact-group')?.querySelector('[data-reveal]'),
   );
+
+  // Troca o estado do bloco e mantém o botão dele em dia.
+  const toggle = (rb: HTMLElement) => {
+    const state = nextReveal(rb.classList.contains('revealed'), docLang(doc));
+    rb.classList.toggle('revealed', state.revealed);
+    const btn = rb.closest('.transcript, .redact-group')?.querySelector<HTMLElement>('[data-reveal]');
+    if (!btn) return;
+    btn.classList.toggle('done', state.revealed);
+    btn.textContent = state.label;
+  };
 
   if (typeof IntersectionObserver !== 'undefined') {
     const io = new IntersectionObserver(
@@ -14,7 +24,7 @@ export function initRedaction(doc: Document = document): void {
         entries.forEach((en) => {
           if (en.isIntersecting) {
             const el = en.target as HTMLElement;
-            setTimeout(() => el.classList.add('revealed'), 120);
+            setTimeout(() => { if (!el.classList.contains('revealed')) toggle(el); }, 120);
             io.unobserve(el);
           }
         });
@@ -23,7 +33,7 @@ export function initRedaction(doc: Document = document): void {
     );
     blocks.forEach((b) => io.observe(b));
   } else {
-    blocks.forEach((b) => b.classList.add('revealed'));
+    blocks.forEach(toggle);
   }
 
   // botão REVELAR / RE-TARJAR
@@ -31,12 +41,13 @@ export function initRedaction(doc: Document = document): void {
     btn.addEventListener('click', () => {
       const group = btn.closest('.transcript, .redact-group');
       const rb = group?.querySelector<HTMLElement>('.redact-block, .redact');
-      if (!rb) return;
-      const state = nextReveal(rb.classList.contains('revealed'), docLang(doc));
-      rb.classList.toggle('revealed', state.revealed);
-      btn.classList.toggle('done', state.revealed);
-      btn.textContent = state.label;
+      if (rb) toggle(rb);
     });
+  });
+
+  // tocar na própria tarja também abre
+  doc.querySelectorAll<HTMLElement>('.declass-cta').forEach((cta) => {
+    cta.addEventListener('click', () => { const rb = cta.closest<HTMLElement>('.redact-block'); if (rb) toggle(rb); });
   });
 
   // seções dobráveis (AMOSTRA)

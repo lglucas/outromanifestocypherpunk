@@ -23,7 +23,7 @@ export const download: DownloadContent = {
   msg: {
     invalid: '✕ INVALID ADDRESS — TRY AGAIN.',
     processing: '► PROCESSING...',
-    ok: '► CHANNEL REGISTERED. YOU WILL BE NOTIFIED. NO DATA INFERRED.',
+    ok: '► CHANNEL REGISTERED. YOU WILL HEAR FROM US ON BOTH DATES: THE LAUNCH AND THE RELEASE. NO DATA INFERRED.',
     fail: '✕ REGISTRATION FAILED. YOUR EMAIL WAS NOT SAVED — TRY AGAIN.',
   },
 };

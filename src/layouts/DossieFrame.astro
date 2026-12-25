@@ -14,6 +14,7 @@ import FolderTabs from '../components/dossie/FolderTabs.astro';
 import Camera from '../components/dossie/svg/Camera.astro';
 import Crosshair from '../components/dossie/svg/Crosshair.astro';
 import AnarchistA from '../components/dossie/svg/AnarchistA.astro';
+import FreezeButton from '../components/dossie/FreezeButton.astro';
 import ReopenTerminal from '../components/ReopenTerminal.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import Seo from '../components/Seo.astro';
@@ -30,6 +31,8 @@ interface Props {
 }
 const { lang, routeKey, title, description, ogType = 'website', jsonLd } = Astro.props;
 const d = t(lang);
+// Dados da própria conexão, devolvidos só a quem os mandou (página sem cache). Robô não recebe.
+const visitor = Astro.locals.isCrawler ? undefined : JSON.stringify(Astro.locals.visitor);
 ---
 <!doctype html>
 <html lang={d.htmlLang} data-time-locale={d.timeLocale}>
@@ -40,7 +43,7 @@ const d = t(lang);
     <Seo title={title} description={description} lang={lang} routeKey={routeKey} type={ogType} jsonLd={jsonLd} />
     {UMAMI_WEBSITE_ID && <script defer is:inline src={UMAMI_SRC} data-website-id={UMAMI_WEBSITE_ID} data-do-not-track="true"></script>}
   </head>
-  <body class="dossie-body paper-grain">
+  <body class="dossie-body paper-grain" data-visitor={visitor}>
     <slot name="overlay" />
     <Atmosphere />
     <Crosshair class="motif m-cross" />
@@ -52,6 +55,7 @@ const d = t(lang);
         <span class="cls">{d.classbar}</span>
         <span class="prot">{d.sector} <span data-egg="cidade">—</span></span>
         <span class="spacer"></span>
+        <FreezeButton />
         <LanguageSwitcher lang={lang} routeKey={routeKey} />
         <span class="prot" data-clock>--:--:--</span>
       </div>
@@ -88,7 +92,7 @@ const d = t(lang);
       const clock = document.querySelector('[data-clock]');
       if (clock) {
         const loc = document.documentElement.dataset.timeLocale ?? 'pt-BR';
-        const tick = () => { clock.textContent = new Date().toLocaleTimeString(loc); };
+        const tick = () => { if (!document.documentElement.classList.contains('frozen') || clock.textContent === '--:--:--') clock.textContent = new Date().toLocaleTimeString(loc); };
         tick();
         setInterval(tick, 1000);
       }

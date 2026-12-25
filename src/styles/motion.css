@@ -1,0 +1,52 @@
+/* motion.css — movimento do dossiê. Onda 2. Entrada única de até 0,6 s; só posição, escala e opacidade.
+   Regra: o texto existe e é legível sem animação. `frozen` para tudo; `motion` libera quem pediu movimento. */
+html.frozen *, html.frozen *::before, html.frozen *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion) *, html:not(.motion) *::before, html:not(.motion) *::after { animation: none !important; transition: none !important; }
+}
+html.frozen .fx-flicker { display: none; }
+
+/* carimbos batem no papel */
+.stamp { transition: scale .24s cubic-bezier(.3,1.6,.5,1), opacity .12s; transition-delay: var(--d, 0s); }
+.stamp.fx-wait { opacity: 0; scale: 1.9; }
+
+/* "cidadão" é riscado e vira "usuário" */
+.risco { position: relative; display: inline-block; color: var(--cinza-morto); }
+.risco::after { content: ""; position: absolute; left: -4%; right: -4%; top: 50%; height: .1em; background: var(--alarme); rotate: -2deg; transform-origin: left; transition: scale .4s ease-out .25s; }
+.virou { color: var(--brasa2); display: inline-block; transition: opacity .3s .6s, translate .3s .6s; }
+.fx-wait .risco::after { scale: 0 1; }
+.fx-wait .virou { opacity: 0; translate: 0 10px; }
+
+/* a ficha se preenche ao vivo */
+.live-wait { opacity: 0; }
+
+/* tarja que convida ao toque */
+.redact-block .declass-cta { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; text-align: center; padding: 0 12px; cursor: pointer;
+  font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--brasa2); transition: opacity .25s; }
+.redact-block.revealed .declass-cta { opacity: 0; pointer-events: none; }
+
+/* a capa abre para os lados sem criar rolagem lateral */
+.dossie-body { overflow-x: clip; }
+/* cabeçalho mais baixo: a primeira tela é do livro */
+header.dochead { padding: 20px 0 0; border-bottom: 0; }
+nav.tabs { margin-top: 16px; }
+
+/* celular: a moldura cede a tela ao livro */
+@media (max-width: 760px) {
+  .classbar-in { flex-wrap: nowrap; gap: 9px; padding: 5px 14px; font-size: 10px; letter-spacing: .03em; }
+  .classbar .cls { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .classbar .prot { display: none; }
+  .classbar .langsw { margin-right: 0; }
+  header.dochead { padding: 14px 0 0; border-bottom: 0; }
+  .docrow { flex-wrap: nowrap; align-items: center; }
+  .agency { font-size: 11px; letter-spacing: .1em; }
+  .agency small { letter-spacing: .12em; }
+  .cam { width: 46px; height: 38px; }
+  nav.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 12px; }
+  .tab { padding: 8px 2px 7px; font-size: 10.5px; letter-spacing: .03em; text-align: center; min-width: 0; }
+  .tab .num { font-size: 9px; letter-spacing: .06em; }
+}
+
+/* respiros e o rótulo "desclassificado" fora do texto */
+.redact-block .declass-tag { top: -15px; right: 0; }
+.stamp-row { margin-bottom: 34px; }

@@ -1,6 +1,7 @@
 ---
 // Anexo C (aviso de lançamento + liberação 22/05/2028), compartilhado por `/download` e `/en/download`. D3.
 import DossieFrame from '../../layouts/DossieFrame.astro';
+import LivingCover from '../dossie/LivingCover.astro';
 import { AMAZON_URL } from '../../config/links';
 import { t } from '../../i18n/ui';
 import { pathFor } from '../../i18n/routes';
@@ -16,8 +17,9 @@ const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg });
 ---
 <DossieFrame lang={lang} routeKey="download" title={c.title} description={c.description}>
   <div class="folha-tag">{c.tag}</div>
-  <h2 class="block">{c.h2a}<span class="accent">{c.h2b}</span></h2>
+  <h1 class="block">{c.h2a}<span class="accent">{c.h2b}</span></h1>
 
+  <div class="com-capa">
   <div class="liberation">
     <h3>{c.h3}</h3>
     <p class="intro" set:html={c.introHtml} />
@@ -42,7 +44,12 @@ const formCfg = JSON.stringify({ lang, name: c.leadName, msg: c.msg });
       .cta-disabled { cursor: default; opacity: .7; }
       .consent { flex-basis: 100%; margin: 2px 0 0; font-size: 12px; line-height: 1.6; color: var(--osso); max-width: 560px; }
       .consent a { color: var(--brasa2); }
+      .com-capa .liberation { margin-top: 8px; }
+      .com-capa { display: grid; grid-template-columns: 1fr 210px; gap: 34px; align-items: center; }
+      @media (max-width: 760px) { .com-capa { grid-template-columns: 1fr; } .com-capa .capa-viva { max-width: 170px !important; } }
     </style>
+  </div>
+  <LivingCover lang={lang} width={210} />
   </div>
 
   <p class="hint">{c.hintA}<span>{c.hintB}</span></p>

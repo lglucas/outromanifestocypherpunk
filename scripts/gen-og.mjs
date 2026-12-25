@@ -13,7 +13,7 @@ const special = readFileSync(join(here, 'fonts/SpecialElite-400.ttf'));
 const VARIANTS = [
   {
     out: 'og.png',
-    cover: '../../../capa/capa.png',
+    cover: '../../../capa/2027/capa-2027-pt-original.png',
     kicker: 'CLASSIFICADO · ARQUIVO Nº 0001 — VOCÊ',
     lineA: 'VOCÊ DEIXOU DE SER CIDADÃO.',
     lineB: 'VIROU USUÁRIO.',
@@ -22,8 +22,7 @@ const VARIANTS = [
   },
   {
     out: 'og-en.png',
-    // capa EN ainda é rascunho; cai na capa PT se o arquivo não existir
-    cover: '../../../capa/en/cover-en-draft.png',
+    cover: '../../../capa/2027/capa-2027-en-original.png',
     kicker: 'CLASSIFIED · FILE No. 0001 — YOU',
     lineA: 'YOU STOPPED BEING A CITIZEN.',
     lineB: 'YOU BECAME A USER.',

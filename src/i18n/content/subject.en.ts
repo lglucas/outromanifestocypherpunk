@@ -11,6 +11,7 @@ export const subject: SubjectContent = {
   ip: 'IP ADDRESS',
   prediction: 'BEHAVIORAL PREDICTION',
   predictionValue: 'WILL ACCEPT THE TERMS WITHOUT READING',
+  source: 'Your browser and your connection gave this away on their own. We do not store it.',
   mugCap: 'automatic capture · no consent',
   scores: [
     { lbl: 'Behavior index', val: '7/10', bars: '████████░░', note: 'trend: early refusal', danger: false },

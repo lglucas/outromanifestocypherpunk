@@ -88,9 +88,9 @@ nav.tabs { display: flex; gap: 4px; margin: 30px 0 0; flex-wrap: wrap; border-bo
 .folha-tag { font-family: 'Oswald', sans-serif; letter-spacing: .3em; font-size: 11px; color: var(--cinza-morto);
   text-transform: uppercase; margin: 26px 0 10px; display: flex; align-items: center; gap: 12px; }
 .folha-tag::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg,rgba(122,128,136,.4),rgba(122,128,136,0)); }
-h2.block { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+:is(h1, h2).block { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
   font-size: clamp(20px,3.4vw,30px); color: var(--osso); margin: 8px 0 18px; }
-h2.block .accent { color: var(--brasa2); }
+:is(h1, h2).block .accent { color: var(--brasa2); }
 
 /* ============ REDACTION ============ */
 .redact { position: relative; display: inline; border-radius: 2px; cursor: help; }

@@ -1,15 +1,13 @@
 ---
-// Depoimentos (data-driven). Vazio → placeholder "chegando". D3: filtra pelo idioma da página.
+// Depoimentos (data-driven). Vazio → não mostra nada. D3: filtra pelo idioma da página.
 import { testimonials } from '../../features/dossie/testimonials';
 import { t, langOf } from '../../i18n/ui';
 const lang = langOf(Astro.currentLocale);
 const d = t(lang);
 const list = testimonials.filter((x) => !x.lang || x.lang === lang);
 ---
-<div class="folha-tag">{d.testimonials}</div>
-{list.length === 0 ? (
-  <p class="tdepo-empty">{d.testimonialsEmpty}</p>
-) : (
+{list.length > 0 && <div class="folha-tag">{d.testimonials}</div>}
+{list.length > 0 && (
   <div class="tdepo-grid">
     {list.map((x) => (
       <figure class="tdepo">
@@ -24,7 +22,6 @@ const list = testimonials.filter((x) => !x.lang || x.lang === lang);
 )}
 
 <style>
-  .tdepo-empty { font-family: var(--font-mono); font-size: 12px; color: var(--cinza-morto); letter-spacing: .06em; }
   .tdepo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .tdepo { margin: 0; border: 1px solid #262a2f; border-radius: 6px; padding: 18px; background: var(--paper); }
   .tdepo blockquote { margin: 0 0 12px; font-family: var(--font-corpo); font-size: 16px; line-height: 1.6; color: var(--osso); }

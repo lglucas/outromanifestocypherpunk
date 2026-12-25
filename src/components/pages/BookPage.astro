@@ -1,6 +1,7 @@
 ---
 // Anexo A (o documento), compartilhado por `/livro` e `/en/book`. Sprint D3.
 import DossieFrame from '../../layouts/DossieFrame.astro';
+import LivingCover from '../dossie/LivingCover.astro';
 import TranscriptCard from '../dossie/TranscriptCard.astro';
 import Foldable from '../dossie/Foldable.astro';
 import CtaStamps from '../dossie/CtaStamps.astro';
@@ -13,9 +14,14 @@ const c = lang === 'en' ? en : pt;
 ---
 <DossieFrame lang={lang} routeKey="book" title={c.title} description={c.description}>
   <div class="folha-tag">{c.tag}</div>
-  <h2 class="block">{c.h2a}<span class="accent">{c.h2b}</span></h2>
-  <p class="docsub" style="max-width:620px;">{c.docsub}</p>
-  <p class="meta-livro">{c.meta}</p>
+  <div class="abertura">
+    <LivingCover lang={lang} width={230} eager />
+    <div>
+      <h1 class="block">{c.h2a}<span class="accent">{c.h2b}</span></h1>
+      <p class="docsub">{c.docsub}</p>
+      <p class="meta-livro">{c.meta}</p>
+    </div>
+  </div>
 
   <div class="folha-tag">{c.indexTag}</div>
   <div class="evidencias">
@@ -25,8 +31,8 @@ const c = lang === 'en' ? en : pt;
   </div>
 
   <div class="folha-tag">{c.interceptTag}</div>
-  {c.excerpts.map((x) => (
-    <TranscriptCard tilt={x.tilt} freq={x.freq} cap={x.cap}>{x.text}</TranscriptCard>
+  {c.excerpts.map((x, i) => (
+    <TranscriptCard auto={i === 0} tilt={x.tilt} freq={x.freq} cap={x.cap}>{x.text}</TranscriptCard>
   ))}
 
   <div class="folha-tag">{c.sampleTag}</div>
@@ -51,6 +57,8 @@ const c = lang === 'en' ? en : pt;
 </DossieFrame>
 
 <style>
+  .abertura { display: grid; grid-template-columns: 230px 1fr; gap: 34px; align-items: center; }
+  @media (max-width: 760px) { .abertura { grid-template-columns: 1fr; gap: 20px; } .abertura :global(.capa-viva) { max-width: 190px !important; } }
   .evidencias { border: 1px solid #262a2f; border-radius: 6px; overflow: hidden; }
   .evrow { display: flex; gap: 14px; align-items: baseline; padding: 10px 16px; border-bottom: 1px solid #1c2025; }
   .evrow:last-child { border-bottom: none; }
