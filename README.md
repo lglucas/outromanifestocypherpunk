@@ -39,8 +39,10 @@ O site é a frente de **divulgação** do livro. Três objetivos, nesta ordem:
 |---|---|
 | Framework | [Astro 5](https://astro.build) (adapter Node, `standalone`) |
 | Estilo | [Tailwind CSS 4](https://tailwindcss.com) |
-| Conteúdo | MDX por idioma |
+| Conteúdo | Textos em TypeScript, um arquivo por página e idioma |
 | Captura de e-mail | [Listmonk](https://listmonk.app) (self-hosted) |
+| Visitas e cliques | [Umami](https://umami.is) (self-hosted, sem cookies) |
+| Testes | [Vitest](https://vitest.dev) |
 | Entrega | Docker → GHCR → VPS atrás de Cloudflare Tunnel |
 
 ## ▶️ Desenvolvimento
@@ -48,6 +50,7 @@ O site é a frente de **divulgação** do livro. Três objetivos, nesta ordem:
 ```bash
 npm install
 npm run dev      # http://localhost:4321
+npm test
 ```
 
 ## 📦 Build
@@ -64,27 +67,32 @@ npm run preview  # node ./dist/server/entry.mjs
 | 🇧🇷 Português (padrão) | `/` |
 | 🇬🇧 English | `/en` |
 
-Dicionários em `src/i18n/`; textos longos em MDX por idioma.
+Menu e botões em `src/i18n/ui.ts`; textos das páginas em `src/i18n/content/`.
 
 ## 🚀 Deploy
 
-Disparado por **tag `v*`** → GitHub Actions builda a imagem → **GHCR** → VPS (Docker Compose) atrás de **Cloudflare Tunnel**.
+A mudança entra na `main` por pull request. Uma **tag `v*`** faz o GitHub Actions construir a imagem e guardá-la no **GHCR**.
 
 ```bash
-npm version patch --no-git-tag-version
-git commit -am "chore: bump vX.Y.Z"
-git tag vX.Y.Z && git push origin main --tags
+git tag vX.Y.Z && git push origin vX.Y.Z
 ```
+
+A troca de versão no servidor (Docker Compose, atrás de **Cloudflare Tunnel**) é manual.
 
 ## 🗂️ Estrutura
 
+O mapa completo está em [`CODEMAP.md`](CODEMAP.md).
+
 ```text
 src/
-├── pages/        rotas (PT em /, EN em /en)
-├── i18n/         dicionários
-├── layouts/      Base.astro
-└── components/   LanguageSwitcher, …
-deploy/           docker-compose.livro.yml · vps-deploy.sh
+├── pages/        endereços (PT em /, EN em /en) e rotas /api
+├── components/   páginas e peças do dossiê
+├── features/     regras e interações, com testes ao lado
+├── i18n/         textos e rotas por idioma
+├── config/       links, autor e dados para buscadores
+├── layouts/      DossieFrame.astro
+└── middleware.ts idioma, endereço único e tela de entrada
+deploy/           docker-compose.eco-vps.yml (em uso)
 .github/workflows/deploy.yml
 ```
 
